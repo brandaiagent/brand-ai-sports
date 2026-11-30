@@ -18,11 +18,21 @@
     "공식 기록을 확인하지 못한 경기 결과와 기록은 쓰지 않고, 규칙과 전술 설명 위주로 다룹니다.",
     "자료에서 확인하지 못한 수치와 일정은 쓰지 않습니다."
   ],
-  "policyDate": "2026.11.11",
+  "policyDate": "2026.12.01",
   "hasAffiliate": true,
   "analytics": "",
   "contactEmail": "kwon0742@naver.com",
   "redirectHosts": [
     "brand-ai-sports.pages.dev"
+  ],
+  "adsenseClient": "ca-pub-2832769217952685",
+  "aboutTopics": [
+    "야구 기록 지표: WAR·OPS·FIP·WHIP·BABIP 등 뜻과 계산법",
+    "KBO·MLB 규칙과 제도: 피치클록, FA 등급과 보상, 포스팅",
+    "국내외 선수·팀 소식: 공식 발표와 언론 보도로 확인된 내용만 정리합니다"
+  ],
+  "operatorParagraphs": [
+    "Brand Ai Sports 운영자는 권지훈 대표입니다. 쇼핑 정보 블로그 Brand Ai Agent(brandaihub.com)도 함께 운영합니다.",
+    "글의 주제 선정, 출처 확인, 발행 여부는 운영자가 직접 결정하고 책임집니다."
   ]
 }
