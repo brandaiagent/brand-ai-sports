@@ -5,7 +5,7 @@ updated: 2026-11-28T21:00:00
 category: "스포츠"
 description: "WAR은 한 선수가 쉽게 구할 수 있는 대체 선수보다 팀에 몇 승을 더 안겨 줬는지 나타내는 숫자입니다. 계산 구조, 포지션 보정, 사이트마다 값이 다른 이유와 읽는 법을 정리했습니다."
 affiliate: false
-image: /images/war-meaning-baseball-thumb.webp
+image: /images/war-meaning-baseball-thumb-p.webp
 keyword: "WAR 뜻"
 related: "야구 WAR 계산, 대체 선수, fWAR bWAR 차이, WAR 기준, 승리 기여도"
 intent: "정보 탐색형"

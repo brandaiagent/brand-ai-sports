@@ -5,7 +5,7 @@ updated: 2026-11-26T23:20:00
 category: "스포츠"
 description: "2026년 11월 20일 기준, MLB닷컴이 한화 이글스의 노시환을 뉴욕 양키스의 2027시즌 주전 3루수 후보군으로 언급했습니다. 현지 평가와 실제 이적 가능성을 짚어봅니다."
 affiliate: false
-image: /images/nosihwan-mlb-posting-thumb.webp
+image: /images/nosihwan-yankees-third-baseman-candidate-thumb-p.webp
 ---
 2026년 11월 20일 기준, 메이저리그 공식 홈페이지인 MLB닷컴이 한화 이글스의 노시환을 뉴욕 양키스의 2027시즌 주전 3루수 후보군 중 하나로 언급하면서 야구 팬들과 언론의 이목이 집중되고 있습니다. 빅리그 진출을 선언한 노시환을 향해 미국 현지 매체들이 어떤 배경에서 이름을 올렸으며, 스토브리그에서 실제 양키스 유니폼을 입을 가능성이 어느 정도인지 여러 보도를 바탕으로 자세히 살펴봅니다.
 

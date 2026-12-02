@@ -5,7 +5,7 @@ updated: 2026-11-27T09:00:00
 category: "스포츠"
 description: "OPS는 출루율과 장타율을 더한 타격 지표입니다. 출루율·장타율 공식, OPS 계산 예시, 타율과 무엇이 다른지, OPS+까지 MLB 공식 용어집과 국내 보도 기준으로 정리했습니다."
 affiliate: false
-image: /images/ops-meaning-calculation-thumb.webp
+image: /images/ops-meaning-calculation-thumb-p.webp
 keyword: "OPS 뜻"
 related: "OPS 계산법, 출루율 공식, 장타율 공식, OPS 플러스, 야구 기록 보는 법"
 intent: "정보 탐색형"

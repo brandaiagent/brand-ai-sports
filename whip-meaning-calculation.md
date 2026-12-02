@@ -5,7 +5,7 @@ updated: 2026-11-28T09:00:00
 category: "스포츠"
 description: "WHIP은 투수가 한 이닝에 볼넷과 안타로 내보낸 주자 수로, (볼넷+피안타)÷이닝으로 계산합니다. 계산 예시, 빠지는 기록, 평균자책점과 함께 읽는 법을 정리했습니다."
 affiliate: false
-image: /images/whip-meaning-calculation-thumb.webp
+image: /images/whip-meaning-calculation-thumb-p.webp
 keyword: "WHIP 뜻"
 related: "WHIP 계산법, 이닝당 출루허용률, WHIP ERA 차이, 투수 기록 보는 법, 야구 기록 용어"
 intent: "정보 탐색형"

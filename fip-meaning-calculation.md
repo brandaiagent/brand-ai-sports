@@ -5,7 +5,7 @@ updated: 2026-11-29T08:50:00
 category: "스포츠"
 description: "FIP는 수비와 운을 빼고 삼진·볼넷·몸에 맞는 공·홈런만으로 투수를 평가하는 기록입니다. 계산식, 상수 3.10의 의미, 평균자책점(ERA)과 차이가 클 때 읽는 법을 정리했습니다."
 affiliate: false
-image: /images/fip-meaning-calculation-thumb.webp
+image: /images/fip-meaning-calculation-thumb-p.webp
 keyword: "FIP 뜻"
 related: "FIP 계산법, 수비 무관 평균자책점, FIP ERA 차이, FIP 상수, 투수 세이버메트릭스"
 intent: "정보 탐색형"

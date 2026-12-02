@@ -5,7 +5,7 @@ updated: 2026-11-27T04:00:00
 category: "스포츠"
 description: "KBO FA는 연봉 순위로 A·B·C등급을 나누고, 이적 시 등급별로 보상선수와 보상금이 달라집니다. 등급 기준, 보상 계산법, 2027년 FA 공시 현황을 보도 기준으로 정리했습니다."
 affiliate: false
-image: /images/kbo-fa-grade-compensation-rules-thumb.webp
+image: /images/kbo-fa-grade-compensation-rules-thumb-p.webp
 keyword: "KBO FA 등급제"
 related: "FA 보상선수, FA 보상금 계산, 보호선수 20인, C등급 FA, 비FA 다년계약"
 intent: "정보 탐색형"

@@ -5,7 +5,7 @@ updated: 2026-11-30T09:05:00
 category: "스포츠"
 description: "BABIP는 홈런·삼진을 빼고 그라운드 안으로 들어간 타구 가운데 안타가 된 비율입니다. 계산식 (안타-홈런)/(타수-삼진-홈런+희생플라이), 리그 평균 .300의 의미, 타자와 투수를 다르게 읽는 법을 정리했습니다."
 affiliate: false
-image: /images/babip-meaning-calculation-thumb.webp
+image: /images/babip-meaning-calculation-thumb-p.webp
 keyword: "BABIP 뜻"
 related: "BABIP 계산법, 인플레이 타구 타율, BABIP 평균, 투수 BABIP, 타자 BABIP 운"
 intent: "정보 탐색형"

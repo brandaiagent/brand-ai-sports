@@ -5,7 +5,7 @@ updated: 2026-11-29T20:55:00
 category: "스포츠"
 description: "2026 KBO 골든글러브 시상식은 12월 8일 서울 롯데호텔 월드에서 열립니다. 후보 79명이 뽑힌 기준(규정 이닝·10승·720이닝·297타석), 포지션별 후보 수, 준플레이오프 때 하는 투표 방식을 정리했습니다."
 affiliate: false
-image: /images/2026-kbo-golden-glove-date-voting-thumb.webp
+image: /images/2026-kbo-golden-glove-date-voting-thumb-p.webp
 keyword: "2026 골든글러브"
 related: "KBO 골든글러브 시상식, 골든글러브 후보 기준, 골든글러브 투표 방식, 골든글러브 외야수 3명, 골든글러브 날짜"
 intent: "최신 정보 확인형"
