@@ -145,7 +145,9 @@ for (const dir of SOURCE_DIRS) {
       // "182~606"처럼 범위를 뜻하는 물결표가 취소선으로 바뀌지 않게 막음 (~~두 개~~는 그대로 취소선)
       .replace(/([0-9A-Za-z가-힣%℃㎡.,)])~(?=[0-9A-Za-z가-힣(])/g, '$1\\~')
       // "**12월 11일(금)**에"처럼 괄호 뒤에 바로 한글이 붙으면 굵은 글씨가 안 먹어서 별표가 보이므로 직접 <strong>으로 바꿈
-      .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+      .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
+      // ==중요한 문장== 은 형광펜 표시
+      .replace(/==([^=\n]+?)==/g, '<mark class="hl">$1</mark>');
     let imgN = 0; // 첫 이미지는 즉시 로드(LCP), 나머지는 지연 로드
     let html = marked.parse(fixed)
       .replace(/<table>/g, '<div class="table-wrap"><table>')
@@ -173,6 +175,7 @@ for (const dir of SOURCE_DIRS) {
       name, text, title, html, date, affiliate, images, faq: extractFaq(html),
       notice: getField(text, 'ad_notice') || AFFILIATE_NOTICE,
       updated: getField(text, 'updated') || date,
+      type: getField(text, 'type'), basis: getField(text, 'basis'),
       slug: makeSlug(name),
       category: getField(text, 'category') || DEFAULT_CATEGORY,
       desc: getField(text, 'description') || plain.slice(0, 110),
@@ -405,6 +408,11 @@ function postPage(p) {
   article .cta-btn { display: inline-block; padding: 16px 40px; background: var(--accent) !important; color: #fff !important; font-weight: 700; font-size: 1.05rem; line-height: 1.3; border-radius: 999px; text-decoration: none !important; border-bottom: 0 !important; background-image: none !important; box-shadow: 0 6px 18px rgba(0,0,0,.14); transition: transform .2s, box-shadow .2s; }
   article .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.22); color: #fff !important; }
   @media (prefers-color-scheme: dark) { article .cta-btn, article .cta-btn:hover { color: #0e0e0f !important; } }
+  mark.hl { background: linear-gradient(transparent 58%, rgba(255,224,102,.75) 58%); color: inherit; padding: 0 1px; }
+  @media (prefers-color-scheme: dark) { mark.hl { background: linear-gradient(transparent 58%, rgba(181,139,85,.45) 58%); } }
+  .updated-at { margin-left: 10px; color: var(--ink-sub); }
+  .trust-box { font-size: .9rem; border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; margin: -12px 0 36px; line-height: 1.65; color: var(--ink-sub); } .trust-box strong { color: var(--ink); }
+  .trust-box ul { margin: 6px 0 0; padding-left: 1.2em; } .trust-box li { margin: 2px 0; }
   .affiliate-notice { font-size: .9rem; color: var(--ink-sub); background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); padding: 12px 16px; margin: 0 0 32px; line-height: 1.6; }${TRUST_CSS}</style>
 </head>
 <body>
@@ -416,9 +424,10 @@ function postPage(p) {
   <div class="container">
     <a class="back-btn" href="/">&larr; 목록으로</a>
     <article class="detail-container">
-      <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}</div>
+      <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? `<span class="updated-at">마지막 수정 <time datetime="${esc(isoMod)}">${formatDate(p.updated)}</time></span>` : ''}</div>
       <h1 class="detail-title">${esc(p.title)}</h1>
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}</p>` : ''}
+      ${p.type === '정리' ? `<div class="trust-box"><strong>이 글의 작성 원칙</strong><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공식 발표 원문만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 발표가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
       ${relatedHtml(p)}
     </article>
