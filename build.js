@@ -305,7 +305,7 @@ function trustPage(t) {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(t.title)}" />
   <meta name="twitter:description" content="${esc(t.desc)}" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="only light" />
   ${fontLinks}
   ${style}
   <style>a.back-btn { text-decoration: none; } #content-area h2:first-child { margin-top: 0; } ${TRUST_CSS}</style>
@@ -401,7 +401,7 @@ function postPage(p) {
   <meta name="twitter:title" content="${esc(p.title)}" />
   <meta name="twitter:description" content="${esc(p.desc)}" />
   <link rel="alternate" type="application/rss+xml" title="${esc(SITE_NAME)}" href="${SITE_URL}/feed.xml" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="only light" />
   ${fontLinks}
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
   ${style}
