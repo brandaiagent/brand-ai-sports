@@ -294,6 +294,7 @@ function trustPage(t) {
   <title>${esc(t.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(t.desc)}" />
   <link rel="canonical" href="${url}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
   <meta property="og:title" content="${esc(t.title)}" />
@@ -386,6 +387,7 @@ function postPage(p) {
   <title>${esc(p.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(p.desc)}" />
   <link rel="canonical" href="${url}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="${SITE_NAME}" />
   <meta property="og:title" content="${esc(p.title)}" />
@@ -427,7 +429,7 @@ function postPage(p) {
       <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? `<span class="updated-at">마지막 수정 <time datetime="${esc(isoMod)}">${formatDate(p.updated)}</time></span>` : ''}</div>
       <h1 class="detail-title">${esc(p.title)}</h1>
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}</p>` : ''}
-      ${p.type === '정리' ? `<div class="trust-box"><strong>이 글의 작성 원칙</strong><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공식 발표 원문만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 발표가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></div>` : ''}
+      ${p.type === '정리' ? `<div class="trust-box"><strong>이 글의 작성 원칙</strong><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공식 발표와 언론 보도 등 공개된 자료만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 발표가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
       ${relatedHtml(p)}
     </article>
@@ -488,6 +490,7 @@ const homeHead = `  ${REDIRECT_JS}
   ${ADSENSE_HEAD ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">` : ''}
   <meta name="description" content="${esc(SITE_DESC)}" />
   <link rel="canonical" href="${SITE_URL}/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${SITE_NAME}" />
   <meta property="og:title" content="${SITE_NAME} - ${HOME_OG_SUFFIX}" />

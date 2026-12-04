@@ -9,8 +9,10 @@ image: /images/fip-meaning-calculation-thumb-p.webp
 keyword: "FIP 뜻"
 related: "FIP 계산법, 수비 무관 평균자책점, FIP ERA 차이, FIP 상수, 투수 세이버메트릭스"
 intent: "정보 탐색형"
+type: "정리"
+basis: "MLB 공식 용어 사전·FanGraphs Sabermetrics Library 자료"
 ---
-FIP(Fielding Independent Pitching, 수비 무관 평균자책점)는 **투수가 혼자 결정하는 결과인 삼진·볼넷·몸에 맞는 공·홈런만으로 계산한 평균자책점 형태의 기록**입니다. 인플레이 타구가 안타가 되느냐 아웃이 되느냐는 수비와 운의 영향이 커서, FIP는 그 부분을 아예 계산에서 뺍니다.
+FIP(Fielding Independent Pitching, 수비 무관 평균자책점)는 ==투수가 혼자 결정하는 결과인 삼진·볼넷·몸에 맞는 공·홈런만으로 계산한 평균자책점 형태의 기록==입니다. 인플레이 타구가 안타가 되느냐 아웃이 되느냐는 수비와 운의 영향이 커서, FIP는 그 부분을 아예 계산에서 뺍니다.
 
 ## FIP는 무엇을 보여 주나
 
