@@ -22,6 +22,8 @@ MLB 공식 용어 사전에 실린 공식은 다음과 같습니다.
 
 리그 평균을 분자에, 투수 본인의 평균자책점을 분모에 둡니다. 그래서 평균자책점이 낮을수록 ERA+는 커집니다.
 
+![공을 던지는 투수](/images/era-plus-meaning-calculation-p1-baseball.webp)
+
 ## 직접 계산해 보기
 
 구장 효과가 중립(보정 없음)이고 리그 평균자책점이 4.00인 시즌을 가정해 보겠습니다.
@@ -49,6 +51,8 @@ MLB 용어 사전은 예시로 마리아노 리베라를 듭니다. 리베라의
 3. **이닝이 적으면 크게 흔들립니다.** 불펜 투수나 시즌 초반 기록은 몇 경기 결과로 ERA+가 크게 오르내리니 표본 크기를 함께 봅니다.
 
 타자 쪽에서 같은 방식으로 리그 평균을 100으로 맞춘 기록이 OPS+입니다. 출발점인 OPS는 [OPS 뜻과 계산법](/p/ops-meaning-calculation/)에, 출루 허용 지표는 [WHIP 뜻과 계산법](/p/whip-meaning-calculation/)에 정리했습니다.
+
+![눈 위의 야구공](/images/era-plus-meaning-calculation-p3-baseball.webp)
 
 ## 자주 묻는 질문
 

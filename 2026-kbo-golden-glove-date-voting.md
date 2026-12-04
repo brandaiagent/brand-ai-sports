@@ -27,6 +27,8 @@ basis: "아시아뉴스통신(KBO 발표)·Korea JoongAng Daily·일간스포츠
 
 시상 부문 구성은 지난해 시상식을 다룬 OSEN 보도에 나온 방식과 같습니다. 외야수만 포지션 구분 없이 3명을 뽑기 때문에 후보도 가장 많습니다. 2025년 시상식은 12월 9일 같은 장소에서 열렸고, 수상자에게는 트로피와 500만 원 상당의 용품 구매권이 주어졌습니다.
 
+![모자 속 야구공](/images/2026-kbo-golden-glove-date-voting-p1-baseball.webp)
+
 ## 후보 79명은 어떻게 정해졌나
 
 골든글러브 후보는 투표인단이 고르는 것이 아니라 ==기록 기준을 넘으면 자동으로== 이름이 오릅니다. KBO가 밝힌 2026년 기준은 아래와 같습니다.
@@ -98,5 +100,6 @@ KBO는 지난해부터 투표를 준플레이오프 기간에 진행해 정규�
 - [KBO names 79 Golden Glove nominees as race for 10 awards begins](https://www.koreajoongangdaily.com/sports/kbo-names-79-golden-glove-nominees-as-race-for-10-awards-begins/12925441) — Korea JoongAng Daily, 확인일 2026-11-29
 - [IS 포커스: 홈런 괴물 김도영, 사상 첫 황금장갑 만장일치 재도전](https://isplus.com/article/view/isp202610190003) — 일간스포츠, 2026-10-17, 확인일 2026-11-29
 - [2025 KBO 골든글러브 관전 포인트](https://osen.co.kr/article/G1112709572) — OSEN, 확인일 2026-11-29
+- 사진 일부: Pixabay (무료 이용 허가 이미지)
 
 정보 기준일: 2026-11-29.

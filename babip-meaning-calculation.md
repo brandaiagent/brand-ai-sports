@@ -37,6 +37,8 @@ MLB 용어 사전은 BABIP를 ==상대 수비의 영향을 받는 결과만== �
 
 그래서 평균에서 크게 벗어난 BABIP는 다음 시즌에 평균 쪽으로 돌아오는 경향이 있습니다. MLB 용어 사전은 인플레이 타구 안타 비율이 높았던 투수는 대개 평균으로 되돌아온다고 설명합니다.
 
+![타석에 선 어린이 타자](/images/babip-meaning-calculation-p1-baseball.webp)
+
 ## 타자와 투수는 다르게 읽는다
 
 팬그래프는 타자와 투수를 같은 잣대로 보지 말라고 강조합니다.
@@ -51,6 +53,8 @@ MLB 용어 사전은 BABIP를 ==상대 수비의 영향을 받는 결과만== �
 팬그래프는 라인드라이브가 땅볼보다, 땅볼이 뜬공보다 안타가 될 확률이 높다고 설명합니다. 라인드라이브가 많은 타자는 BABIP가 높게 나오는 것이 자연스럽고, 뜬공 투수는 BABIP가 낮게 나올 수 있습니다.
 
 이 글에서 권하는 판단 기준은 두 가지입니다. 첫째, 시즌 초 타율이 갑자기 오르거나 떨어진 타자는 **BABIP가 통산 값과 얼마나 다른지**부터 봅니다. 차이가 크면 운의 몫이 큽니다. 둘째, 평균자책점이 나쁜 투수는 BABIP가 .330을 넘는지 확인하고, 넘는다면 [FIP 뜻과 계산법](/p/fip-meaning-calculation/)으로 수비를 뺀 실력을 함께 봅니다. 타자 종합 생산력은 [OPS 뜻](/p/ops-meaning-calculation/)에서 이어서 볼 수 있습니다. 안타 종류별 가치를 반영한 지표는 [wOBA 뜻과 계산법](/p/woba-meaning-calculation/)에 정리했습니다.
+
+![잔디 위의 야구공](/images/babip-meaning-calculation-p2-baseball.webp)
 
 ## 자주 묻는 질문
 
@@ -85,5 +89,6 @@ MLB 용어 사전과 팬그래프 모두 리그 평균을 보통 .300 안팎으�
 - [BABIP | Sabermetrics Library](https://library.fangraphs.com/offense/babip/) — FanGraphs, 확인일 2026-11-30
 - [BABIP (Pitching) | Sabermetrics Library](https://library.fangraphs.com/pitching/babip/) — FanGraphs, 확인일 2026-11-30
 - [Batting Average on Balls in Play (BABIP) | Glossary](https://www.mlb.com/glossary/advanced-stats/babip) — MLB.com, 확인일 2026-11-30
+- 사진 일부: Pixabay (무료 이용 허가 이미지)
 
 정보 기준일: 2026-11-30.

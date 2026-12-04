@@ -31,6 +31,8 @@ basis: "KBO 보도자료·헤럴드경제·일간스포츠·머니투데이·OSE
 
 다만 이적이 쉽지는 않았습니다. 머니투데이는 기존 구단과 울산이 선수 이적료 산정 기준을 놓고 이견을 보였다고 전했고, 일간스포츠도 이적료 문제가 걸림돌이었다고 썼습니다.
 
+![베이스 근처의 야구공](/images/ulsan-whales-first-team-promotion-rules-p1-baseball.webp)
+
 ## 퓨처스리그 안에서는 어떻게 뛰나
 
 헤럴드경제가 전한 KBO 발표(2026년 2월)에 따르면, 울산이 남부리그로 들어오면서 상무가 북부리그로 옮겼습니다. 리그는 이렇게 짜였습니다.
@@ -69,6 +71,8 @@ basis: "KBO 보도자료·헤럴드경제·일간스포츠·머니투데이·OSE
 2. **울산 선수의 1군 진출은 이적료 합의가 관건입니다.** 협약상 통로는 있어도 이적료가 맞지 않으면 실제 이적으로 이어지지 않았습니다.
 
 1군 구단이 선수를 데려오는 다른 길인 FA 제도는 [KBO FA 등급제 정리](/p/kbo-fa-grade-compensation-rules/)에, 구단별 내년 선수 명단은 [KBO 보류선수 명단 뜻](/p/kbo-2027-reserve-list-meaning/)에 정리했습니다.
+
+![경기장 응원석](/images/ulsan-whales-first-team-promotion-rules-p2-stadium.webp)
 
 ## 자주 묻는 질문
 

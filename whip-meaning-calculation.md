@@ -22,6 +22,8 @@ MLB.com은 WHIP을 투수 평가에 가장 널리 쓰이는 기록 가운데 하
 
 이름의 뿌리도 흥미롭습니다. MLB.com에 따르면 판타지 야구(로티서리 리그)를 고안한 작가 대니얼 오크렌트가 1979년 이 지표를 처음 만들었고, 처음에는 'innings pitched ratio'라고 불렀다가 지금의 WHIP으로 굳어졌습니다.
 
+![홈플레이트](/images/whip-meaning-calculation-p1-baseball.webp)
+
 ## WHIP 계산법과 예시
 
 계산은 간단합니다. 볼넷과 피안타를 더한 뒤 투구 이닝으로 나눕니다.
