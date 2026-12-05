@@ -5,7 +5,7 @@ updated: 2026-12-05T09:30:00
 category: "스포츠"
 description: "구자욱이 SSG와 8년 308억원에 계약하면서 삼성은 A등급 FA 보상으로 10억원과 보호선수 20명 외 1명, 또는 15억원을 받습니다. 보상금이 작은 이유와 지명 일정을 계산했습니다."
 affiliate: false
-image: /images/koo-jawook-ssg-samsung-compensation-thumb.webp
+image: /images/koo-jawook-ssg-samsung-compensation-thumb-p.webp
 keyword: "구자욱 보상선수"
 related: "구자욱 SSG, 구자욱 FA 계약, 삼성 보상선수, A등급 FA 보상금, 보호선수 20인"
 intent: "정보 탐색형"
