@@ -1,7 +1,7 @@
 ---
 title: "BABIP 뜻과 계산법, 3할 기준으로 운과 실력 가르기"
 date: 2026-11-30T09:05:00
-updated: 2026-12-02T21:30:00
+updated: 2026-12-05T10:15:00
 category: "스포츠"
 description: "BABIP는 홈런·삼진을 빼고 그라운드 안으로 들어간 타구 가운데 안타가 된 비율입니다. 계산식 (안타-홈런)/(타수-삼진-홈런+희생플라이), 리그 평균 .300의 의미, 타자와 투수를 다르게 읽는 법을 정리했습니다."
 affiliate: false
@@ -55,6 +55,8 @@ MLB 용어 사전은 BABIP를 ==상대 수비의 영향을 받는 결과만== �
 이 글에서 권하는 판단 기준은 두 가지입니다. 첫째, 시즌 초 타율이 갑자기 오르거나 떨어진 타자는 **BABIP가 통산 값과 얼마나 다른지**부터 봅니다. 차이가 크면 운의 몫이 큽니다. 둘째, 평균자책점이 나쁜 투수는 BABIP가 .330을 넘는지 확인하고, 넘는다면 [FIP 뜻과 계산법](/p/fip-meaning-calculation/)으로 수비를 뺀 실력을 함께 봅니다. 타자 종합 생산력은 [OPS 뜻](/p/ops-meaning-calculation/)에서 이어서 볼 수 있습니다. 안타 종류별 가치를 반영한 지표는 [wOBA 뜻과 계산법](/p/woba-meaning-calculation/)에 정리했습니다.
 
 ![잔디 위의 야구공](/images/babip-meaning-calculation-p2-baseball.webp)
+
+7가지 야구 지표를 한 표로 비교하려면 [야구 기록 지표 사전](/p/baseball-stats-dictionary/)을 보세요.
 
 ## 자주 묻는 질문
 

@@ -1,7 +1,7 @@
 ---
 title: "야구 OPS 뜻과 계산법, 출루율·장타율 보는 법"
 date: 2026-11-27T09:00:00
-updated: 2026-11-27T09:00:00
+updated: 2026-12-05T10:15:00
 category: "스포츠"
 description: "OPS는 출루율과 장타율을 더한 타격 지표입니다. 출루율·장타율 공식, OPS 계산 예시, 타율과 무엇이 다른지, OPS+까지 MLB 공식 용어집과 국내 보도 기준으로 정리했습니다."
 affiliate: false
@@ -76,6 +76,8 @@ OPS는 계산이 쉬운 대신 두 가지 한계가 있습니다.
 3. **OPS+로 비교:** 다른 시즌이나 다른 리그 선수를 비교할 때는 리그·구장 보정이 된 OPS+를 씁니다.
 
 KBO의 다른 규정이 궁금하다면 [KBO FA 등급제 정리](/p/kbo-fa-grade-compensation-rules/)와 [KBO 피치클락 규칙](/p/kbo-pitch-clock-rules-2026/)도 함께 보세요.
+
+7가지 야구 지표를 한 표로 비교하려면 [야구 기록 지표 사전](/p/baseball-stats-dictionary/)을 보세요.
 
 ## 자주 묻는 질문
 

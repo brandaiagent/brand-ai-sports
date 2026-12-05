@@ -1,7 +1,7 @@
 ---
 title: "야구 ERA+ 뜻과 계산법, 100이 평균이고 높을수록 좋은 이유"
 date: 2026-12-03T10:00:00
-updated: 2026-12-03T10:00:00
+updated: 2026-12-05T10:15:00
 category: "스포츠"
 description: "ERA+(조정 평균자책점)는 투수의 평균자책점을 리그 평균과 구장 효과에 맞춰 바꾼 기록으로, 100이 리그 평균이고 150이면 평균보다 50% 낫다는 뜻입니다. 계산식과 직접 계산한 예시, 평균자책점·FIP와 다른 점을 정리했습니다."
 affiliate: false
@@ -53,6 +53,8 @@ MLB 용어 사전은 예시로 마리아노 리베라를 듭니다. 리베라의
 타자 쪽에서 같은 방식으로 리그 평균을 100으로 맞춘 기록이 OPS+입니다. 출발점인 OPS는 [OPS 뜻과 계산법](/p/ops-meaning-calculation/)에, 출루 허용 지표는 [WHIP 뜻과 계산법](/p/whip-meaning-calculation/)에 정리했습니다.
 
 ![눈 위의 야구공](/images/era-plus-meaning-calculation-p3-baseball.webp)
+
+7가지 야구 지표를 한 표로 비교하려면 [야구 기록 지표 사전](/p/baseball-stats-dictionary/)을 보세요.
 
 ## 자주 묻는 질문
 
