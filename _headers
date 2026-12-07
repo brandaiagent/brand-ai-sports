@@ -3,3 +3,6 @@
 
 /admin/*
   X-Robots-Tag: noindex, nofollow
+
+/feed.xml
+  X-Robots-Tag: noindex
