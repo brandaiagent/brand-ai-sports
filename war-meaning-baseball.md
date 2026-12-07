@@ -1,7 +1,7 @@
 ---
 title: "야구 WAR 뜻, 대체 선수보다 몇 승을 더 벌었나"
 date: 2026-11-28T21:00:00
-updated: 2026-12-05T10:15:00
+updated: 2026-12-07T19:40:00
 category: "스포츠"
 description: "WAR은 한 선수가 쉽게 구할 수 있는 대체 선수보다 팀에 몇 승을 더 안겨 줬는지 나타내는 숫자입니다. 계산 구조, 포지션 보정, 사이트마다 값이 다른 이유와 읽는 법을 정리했습니다."
 affiliate: false
@@ -10,9 +10,15 @@ keyword: "WAR 뜻"
 related: "야구 WAR 계산, 대체 선수, fWAR bWAR 차이, WAR 기준, 승리 기여도"
 intent: "정보 탐색형"
 type: "정리"
-basis: "MLB.com 용어 사전·Baseball-Reference.com 자료"
+basis: "MLB.com 용어 사전·Baseball-Reference.com WAR Explained·FanGraphs Sabermetrics Library(WAR·Positional Adjustment)"
 ---
 야구 기록의 **WAR(Wins Above Replacement, 대체 선수 대비 승리 기여)은 한 선수가 쉽게 구할 수 있는 대체 선수보다 팀에 몇 승을 더 가져다줬는지**를 나타냅니다. MLB.com 용어 사전에 따르면 WAR은 타격, 주루, 수비를 모두 합쳐 선수의 가치를 한 숫자로 보여 주는 지표입니다.
+
+> **30초 요약**
+> - WAR 0 = 대체 선수 수준, WAR 2 = 평균적인 주전, WAR 6 이상 = MVP급 (팬그래프 기준표)
+> - 대략 **10점 = 1승**(베이스볼 레퍼런스). 평균보다 30점을 더 만들면 약 3승입니다.
+> - 같은 성적이면 유격수가 유리: 팬그래프 포지션 보정은 유격수 **+7.5점**, 좌익수 **-7.5점**, 1루수 **-12.5점**(한 시즌 기준)
+> - 불펜 투수는 **WAR 1만 넘어도 훌륭한** 편이고, 사이트끼리 섞어 비교하면 안 됩니다.
 
 ## 대체 선수란 누구인가
 
@@ -44,6 +50,36 @@ MLB.com은 유격수와 1루수가 공격·수비·주루에서 똑같은 성적
 
 ![경기장에서 타격하는 야구 선수](/images/war-meaning-baseball-02-batter.webp)
 
+## WAR 몇이면 잘한 건가: 팬그래프 기준표
+
+팬그래프(FanGraphs) 세이버메트릭스 사전은 야수와 선발 투수의 한 시즌 WAR을 아래처럼 읽으라고 안내합니다. 평균적인 풀타임 주전 야수와 평균적인 선발 투수가 각각 **약 2 WAR**이고, 벤치 선수는 보통 0~1 WAR입니다.
+
+| 한 시즌 WAR | 팬그래프 표현 | 쉬운 말 |
+| --- | --- | --- |
+| 0~1 | Scrub | 대체 선수와 큰 차이 없음 |
+| 1~2 | Role Player | 쓰임새 있는 백업 |
+| 2~3 | Solid Starter | 믿을 만한 주전 |
+| 3~4 | Good Player | 좋은 주전 |
+| 4~5 | All-Star | 올스타급 |
+| 5~6 | Superstar | 리그 최정상급 |
+| 6 이상 | MVP | MVP 후보 |
+
+자료: FanGraphs Sabermetrics Library 'What is WAR?'
+
+**불펜 투수는 기준이 다릅니다.** 팬그래프는 구원 투수가 +1 WAR만 넘어도 훌륭하다고 봅니다. 던지는 이닝이 선발의 3분의 1 안팎이라 쌓을 수 있는 WAR 자체가 작기 때문입니다. 그래서 마무리·셋업맨 계약 규모를 WAR만으로 선발과 견주면 불펜이 과소평가되기 쉽습니다. 실제로 불펜 투수가 큰 계약을 맺은 사례는 [전상현 KIA 4년 56억 비FA 다년계약](/p/jeon-sanghyun-kia-56-multi-year-contract/)에서 볼 수 있습니다.
+
+## 계산 예시로 감 잡기 (직접 계산)
+
+베이스볼 레퍼런스의 "약 10점 = 1승" 기준과 팬그래프 포지션 보정 값으로 단순화해 계산해 보면 이렇습니다. 실제 WAR에는 리그·구장 보정 등 더 많은 단계가 들어가므로, 숫자 감을 잡는 용도로만 보세요.
+
+| 예시 | 평균 대비 득점 | 포지션 보정 | 대체 선수 보정 | 합계 | WAR(÷10) |
+| --- | --- | --- | --- | --- | --- |
+| 유격수 A | +10점 | +7.5점 | +20점 | 37.5점 | 약 3.8 |
+| 1루수 B | +10점 | -12.5점 | +20점 | 17.5점 | 약 1.8 |
+| 좌익수 C | +10점 | -7.5점 | +20점 | 22.5점 | 약 2.3 |
+
+대체 선수 보정 20점은 계산을 보여 주려고 넣은 가정값입니다. 같은 "평균보다 10점 더"인데도 유격수와 1루수의 WAR이 약 2승 차이 나는 것이 포지션 보정의 효과입니다. 팬그래프는 이 보정을 한 시즌 162경기, 수비 1,458이닝 기준으로 잡고 실제 수비 이닝에 비례해 나눕니다. 예를 들어 1루수가 1,214이닝을 뛰면 보정은 -12.5 × 1,214 ÷ 1,458 ≈ **-10.4점**입니다(팬그래프 예시).
+
 ## 사이트마다 WAR이 다른 이유
 
 WAR은 정답이 하나인 숫자가 아닙니다. MLB.com은 fWAR이 팬그래프(FanGraphs)의 WAR, bWAR 또는 rWAR이 베이스볼 레퍼런스의 WAR을 가리킨다고 설명합니다. 같은 선수라도 사이트마다 값이 조금씩 다릅니다.
@@ -72,6 +108,14 @@ WAR은 정답이 하나인 숫자가 아닙니다. MLB.com은 fWAR이 팬그래�
 
 MLB.com에 따르면 fWAR은 팬그래프, bWAR(rWAR)은 베이스볼 레퍼런스가 계산한 WAR입니다. 투수를 FIP로 볼지 실점으로 볼지 등 계산 방식이 달라 값이 다릅니다.
 
+**불펜 투수 WAR 1은 낮은 건가요?**
+
+아닙니다. 팬그래프는 구원 투수가 +1 WAR을 넘으면 훌륭한 수준으로 봅니다. 선발보다 던지는 이닝이 훨씬 적기 때문입니다.
+
+**WAR 2는 어느 정도인가요?**
+
+팬그래프 기준으로 평균적인 풀타임 주전 야수나 선발 투수가 약 2 WAR입니다.
+
 **1승은 몇 점인가요?**
 
 베이스볼 레퍼런스는 대략 10점이 1승에 해당한다고 설명합니다. 다만 리그 득점 환경에 따라 달라집니다.
@@ -94,6 +138,8 @@ MLB.com에 따르면 fWAR은 팬그래프, bWAR(rWAR)은 베이스볼 레퍼런�
 
 - [Wins Above Replacement (WAR)](https://www.mlb.com/glossary/advanced-stats/wins-above-replacement) — MLB.com 용어 사전, 확인일 2026-11-28
 - [WAR Explained](https://www.baseball-reference.com/about/war_explained.shtml) — Baseball-Reference.com, 확인일 2026-11-28
+- [What is WAR?](https://library.fangraphs.com/misc/war/) — FanGraphs Sabermetrics Library, 확인일 2026-12-07
+- [Positional Adjustment](https://library.fangraphs.com/misc/war/positional-adjustment/) — FanGraphs Sabermetrics Library, 확인일 2026-12-07
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-11-28. WAR 계산 방식은 사이트마다 바뀔 수 있으니 각 사이트의 설명 페이지를 함께 확인하세요.
+정보 기준일: 2026-12-07. WAR 계산 방식은 사이트마다 바뀔 수 있으니 각 사이트의 설명 페이지를 함께 확인하세요.
