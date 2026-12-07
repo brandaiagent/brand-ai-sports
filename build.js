@@ -245,7 +245,7 @@ const TRUST = [
 ${CONFIG.aboutTopics && CONFIG.aboutTopics.length ? `<h2>무엇을 다루나요</h2>${listHtml(CONFIG.aboutTopics)}` : ''}
 <h2>운영</h2>${CONFIG.operatorParagraphs && CONFIG.operatorParagraphs.length ? paraHtml(CONFIG.operatorParagraphs) : `<p>이 사이트의 운영 주체는 ${esc(SITE_NAME)}입니다.</p>`}${ADSENSE_HEAD || HAS_AFFILIATE ? `<p>사이트 운영비는 ${[ADSENSE_HEAD ? 'Google AdSense 광고' : '', HAS_AFFILIATE ? '일부 글의 제휴 링크' : ''].filter(Boolean).join('와 ')}로 충당합니다.</p>` : ''}${CONTACT ? '<p>문의는 <a href="/contact/">문의 페이지</a>를 이용해 주세요.</p>' : ''}` },
   { slug: 'editorial', nav: '편집 원칙', title: '편집 원칙', desc: `${SITE_NAME}가 글을 쓰고 확인하는 방식입니다.`,
-    body: `<h2>글 작성 방식</h2><ul><li>AI 도구의 도움을 받아 초안을 만들고, 발행 전에 운영자가 내용을 확인합니다.</li>${(CONFIG.editorialPoints || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    body: `<h2>글 작성 방식</h2><ul><li>AI 도구로 초안을 만들고, 공식 자료·기사 원문과 대조해 발행합니다. 운영자가 발행된 글을 점검하고, 틀린 내용은 확인 즉시 정정합니다.</li>${(CONFIG.editorialPoints || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
 <h2>확인되지 않은 내용은 쓰지 않습니다</h2><p>출처를 확인하지 못한 가격, 수치, 일정, 순위, 후기는 글에 넣지 않습니다. 가격이나 재고처럼 자주 바뀌는 정보는 글을 쓴 시점의 내용이므로, 구매나 신청 전에 공식 안내에서 다시 확인해 주세요.</p>
 <h2>사용 경험 표시</h2><p>운영자가 직접 써 보지 않은 것을 써 본 것처럼 쓰지 않습니다. 직접 사용한 경우에만 그렇게 밝힙니다.</p>
 <h2>이미지</h2><p>AI로 만든 이미지에는 '${esc('AI 생성 이미지')}'라고 표시합니다.</p>
@@ -413,6 +413,7 @@ function postPage(p) {
   mark.hl { background: linear-gradient(transparent 58%, rgba(255,224,102,.75) 58%); color: inherit; padding: 0 1px; }
   @media (prefers-color-scheme: dark) { mark.hl { background: linear-gradient(transparent 58%, rgba(181,139,85,.45) 58%); } }
   .updated-at { margin-left: 10px; color: var(--ink-sub); }
+  .byline { font-size: .84rem; color: var(--ink-muted, var(--ink-sub)); margin: -10px 0 26px; line-height: 1.6; } .byline a { color: var(--ink-sub); }
   .trust-box { font-size: .9rem; border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; margin: -12px 0 36px; line-height: 1.65; color: var(--ink-sub); } .trust-box strong { color: var(--ink); }
   .trust-box ul { margin: 6px 0 0; padding-left: 1.2em; } .trust-box li { margin: 2px 0; }
   .affiliate-notice { font-size: .9rem; color: var(--ink-sub); background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); padding: 12px 16px; margin: 0 0 32px; line-height: 1.6; }${TRUST_CSS}</style>
@@ -428,6 +429,7 @@ function postPage(p) {
     <article class="detail-container">
       <div class="detail-meta"><span class="card-tag">${hasCatPage(p.category) ? `<a href="/c/${catSlug(p.category)}/">${esc(p.category)}</a>` : esc(p.category)}</span>${p.date ? `<time datetime="${esc(iso)}">${formatDate(p.date)}</time>` : ''}${p.updated && formatDate(p.updated) !== formatDate(p.date) ? `<span class="updated-at">마지막 수정 <time datetime="${esc(isoMod)}">${formatDate(p.updated)}</time></span>` : ''}</div>
       <h1 class="detail-title">${esc(p.title)}</h1>
+      ${OPERATOR ? `<p class="byline">작성·책임 <a href="/about/">${esc(OPERATOR)}</a> (운영자) · AI 도구로 초안을 만들고 공개 자료와 대조해 발행 · <a href="/editorial/">편집 원칙</a></p>` : ''}
       ${p.affiliate ? `<p class="affiliate-notice">${esc(p.notice)}</p>` : ''}
       ${p.type === '정리' ? `<div class="trust-box"><strong>이 글의 작성 원칙</strong><ul>${p.basis ? `<li>근거: ${esc(p.basis)}</li>` : ''}<li>공식 발표와 언론 보도 등 공개된 자료만 근거로 쓰고, 출처를 글 끝에 모두 적었습니다.</li><li>새 발표가 나오면 이 주소에서 내용을 고치고 '마지막 수정' 날짜를 바꿉니다.</li></ul></div>` : ''}
       <div id="content-area">${p.html}</div>
