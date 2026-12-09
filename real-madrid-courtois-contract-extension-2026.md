@@ -1,15 +1,25 @@
 ---
 title: "쿠르투아 레알 마드리드 재계약, 2028년까지 동행과 기록 정리"
 date: 2026-11-21T07:47:09
-updated: 2026-11-26T23:00:00
+updated: 2026-12-10T02:45:00
 category: "스포츠"
 description: "레알 마드리드가 2026년 11월 20일 티보 쿠르투아와 2028년 6월 30일까지 재계약을 발표했습니다. 350경기·14개 트로피 기록, 개인상, 같은 주 발표된 귈러·추아메니 재계약까지 정리했습니다."
 affiliate: false
 image: /images/real-madrid-courtois-contract-extension-2026-thumb-p.webp
+keyword: "쿠르투아 재계약"
+related: "쿠르투아 계약 기간, 레알 마드리드 골키퍼, 쿠르투아 350경기, 레알 마드리드 재계약, 쿠르투아 기록, 귈러 추아메니 재계약"
+intent: "최신 정보 확인형"
 type: "정리"
-basis: "realmadrid.com(레알 마드리드 공식)·베스트일레븐·Sports Illustrated·beIN SPORTS·스포티비뉴스 자료"
+basis: "realmadrid.com(레알 마드리드 공식)·Goal·OneFootball·베스트일레븐·Sports Illustrated·beIN SPORTS·스포티비뉴스 자료"
 ---
 레알 마드리드가 2026년 11월 20일(한국시간) 골키퍼 ==티보 쿠르투아==와 재계약을 공식 발표했습니다. 새 계약은 ==2028년 6월 30일==까지입니다. 기존 계약은 2027년 6월에 끝날 예정이었으니 1년이 늘어난 셈입니다. 쿠르투아는 1992년생으로, 계약이 끝나는 2028년 여름에 만 36세가 됩니다. 2018년 입단 이후 열 번째 시즌까지 레알 마드리드의 골문을 맡게 되는 셈입니다.
+
+## 30초 요약
+
+- 레알 마드리드는 2026년 11월 20일(한국시간) 쿠르투아와 2028년 6월 30일까지 1년 연장 재계약을 발표했습니다.
+- 쿠르투아는 11월 24일 PSV전으로 구단 통산 350경기를 채워 레알 마드리드 골키퍼 최다 출장 3위가 됐습니다. 1위는 이케르 카시야스(725경기)입니다.
+- 레알 마드리드에서 든 트로피는 14개이며, 챔피언스리그 우승 2회가 포함됩니다.
+- 32세가 넘은 선수에게 1년씩 연장하는 구단 원칙대로, 같은 주 20대 미드필더 귈러·추아메니는 2032년까지 장기 계약을 맺었습니다.
 
 <figure>
 <img src="/images/real-madrid-courtois-contract-extension-2026-01-real-madrid-courtois-spec-card.webp" alt="레알 마드리드 36살까지 지킨다 쿠르투아 재계약 오피셜 Q&amp;A" width="1200" height="800">
@@ -54,6 +64,31 @@ SI(스포츠 일러스트레이티드)는 2025년 7월 보도에서 레알 마�
 <figcaption>레알 마드리드 티보 쿠르투아 동행 연장 요약</figcaption>
 </figure>
 
+## 레알 마드리드 골키퍼 최다 출장 순위
+
+레알 마드리드 공식 홈페이지는 2026년 11월 1일 라싱 산탄데르전에서 쿠르투아가 346경기로 미겔 앙헬과 같은 구단 골키퍼 최다 출장 공동 3위가 됐다고 발표했습니다. 같은 발표와 Goal 보도에 나온 순위는 다음과 같습니다.
+
+| 순위 | 골키퍼 | 레알 마드리드 출장 |
+| --- | --- | --- |
+| 1 | 이케르 카시야스 | 725경기 |
+| 2 | 파코 부요 | 454경기 |
+| 3 | 티보 쿠르투아 | 350경기(2026년 11월 24일 기준) |
+| 4 | 미겔 앙헬 | 346경기 |
+
+2위 부요와의 차이는 454 − 350 = 104경기입니다. 계약이 끝나는 2028년 6월까지 이 차이를 좁힐 수 있을지가 남은 관전 포인트입니다. 구단 발표에 따르면 쿠르투아는 첼시에서 옮겨 온 첫해인 2018/19시즌에 35경기에 나서 10경기를 무실점으로 막았습니다. 346경기를 채운 날 그는 "어릴 때 이케르 카시야스와 레알 마드리드를 우러러봤다"며 "이 엠블럼을 달고 346경기를 뛴 것은 영광"이라고 말했습니다.
+
+## 재계약까지의 흐름
+
+| 시기 | 내용 | 출처 |
+| --- | --- | --- |
+| 2018년 9월 1일 | 레알 마드리드 데뷔 | 레알 마드리드 공식 |
+| 2025년 여름 | 계약을 2027년 6월까지 연장 | SI |
+| 2026년 9월 | 구두 합의(로마노), 조기 연장 준비 보도 | 스포티비뉴스·beIN SPORTS |
+| 2026년 11월 20일 | 2028년 6월 30일까지 재계약 공식 발표 | 레알 마드리드·베스트일레븐 |
+| 2028년 6월 30일 | 새 계약 만료 | 레알 마드리드 |
+
+재계약 발표 일주일 뒤 쿠르투아는 은퇴 계획도 밝혔습니다. OneFootball에 따르면 그는 "1년 더 서명해 정말 기쁘고 자랑스럽다. 내 목표는 여기서 커리어를 마치는 것이고, 그러려면 건강을 지켜야 한다"고 말했습니다.
+
 ## 우승 트로피 14개와 개인상
 
 베스트일레븐이 전한 구단 발표에 따르면 쿠르투아가 레알 마드리드에서 들어 올린 트로피는 14개입니다.
@@ -76,6 +111,8 @@ SI(스포츠 일러스트레이티드)는 2025년 7월 보도에서 레알 마�
 <figcaption>소속 구단: 레알 마드리드 CF</figcaption>
 </figure>
 
+축구 일정이 바뀌는 다른 소식은 [2027 아시안컵 연기 일정](/p/2027-asian-cup-postponed-schedule/)과 [MLS 2027 추춘제 전환](/p/mls-2027-fall-spring-season-divisions/)에서 볼 수 있습니다.
+
 ## 자주 묻는 질문
 
 **Q. 쿠르투아의 레알 마드리드 계약은 언제까지인가요?**
@@ -90,6 +127,14 @@ A. 레알 마드리드 공식 홈페이지 기준으로 2026년 11월 24일 PSV�
 
 A. 11월 18일 아르다 귈러, 19일 오렐리앙 추아메니가 각각 2032년 6월 30일까지 재계약했고, 20일 쿠르투아가 뒤를 이었습니다.
 
+**Q. 레알 마드리드에서 가장 많이 뛴 골키퍼는 누구인가요?**
+
+A. 이케르 카시야스로 725경기입니다. 2위는 파코 부요(454경기), 3위가 쿠르투아(2026년 11월 24일 기준 350경기)입니다.
+
+**Q. 쿠르투아는 레알 마드리드에서 은퇴할 계획인가요?**
+
+A. 본인은 그렇게 말했습니다. 재계약 직후 인터뷰에서 "내 목표는 여기서 커리어를 마치는 것"이라고 밝혔습니다. 다만 현재 계약은 2028년 6월 30일까지입니다.
+
 **Q. 쿠르투아가 받은 개인상은 무엇인가요?**
 
 A. 레알 마드리드 공식 홈페이지에 따르면 FIFA 올해의 골키퍼(2018), 발롱도르 시상식의 최우수 골키퍼상인 야신 트로피(2022), 라리가 최소 실점 골키퍼에게 주는 사모라상(2019/20)을 받았습니다.
@@ -102,12 +147,21 @@ A. 여러 경기가 있지만 대표적인 것은 2022년 5월 파리에서 열�
 
 A. 스포티비뉴스는 쿠르투아가 심각한 부상으로 오랜 기간 빠졌던 시기가 있었지만, 복귀한 뒤에도 기량을 유지했다고 전했습니다. 이번 재계약은 구단이 부상 이후의 경기력까지 확인한 뒤 내린 결정입니다.
 
+## 핵심 요약
+
+- 쿠르투아의 레알 마드리드 계약은 2028년 6월 30일까지로 1년 늘었습니다.
+- 구단 통산 350경기로 골키퍼 최다 출장 3위이며, 1위 카시야스 725경기, 2위 부요 454경기입니다.
+- 트로피 14개(챔피언스리그 2회 포함)와 야신 트로피 등 개인상을 받았고, 본인은 레알 마드리드에서 은퇴하고 싶다고 밝혔습니다.
+
 ## 참고한 자료
 
 - [Courtois, 350 matches](https://www.realmadrid.com/en-US/news/football/first-team/latest-news/courtois-alcanza-los-350-partidos-con-el-real-madrid-24-11-2026) — realmadrid.com(레알 마드리드 공식), 2026-11-24, 확인일 2026-11-26
+- [Courtois matches Miguel Ángel as the third goalkeeper with the most appearances for Real Madrid](https://www.realmadrid.com/en-US/news/football/first-team/latest-news/courtois-iguala-a-miguel-angel-como-el-tercer-portero-con-mas-partidos-en-la-historia-del-real-madrid-01-11-2026) — realmadrid.com(레알 마드리드 공식), 2026-11-01, 확인일 2026-12-10
+- [Courtois's return places him on a legendary list at Real Madrid](https://www.goal.com/en/news/courtois-s-return-places-him-on-a-legendary-list-at-real-madrid/bltc010d5fd63d9957c) — Goal, 2026-10월 말(라싱전 직전), 확인일 2026-12-10
+- [Courtois wants to retire at Real Madrid: «I aim to end my career here»](https://onefootball.com/en/news/courtois-wants-to-retire-at-real-madrid-i-aim-to-end-my-career-here-43827349) — OneFootball, 2026-11, 확인일 2026-12-10
 - [[오피셜] 레알 마드리드, 귈러→추아메니 이어 쿠르투아까지 재계약 체결](https://www.besteleven.com/news/articleView.html?idxno=314195) — 베스트일레븐, 2026-11-21 보도, 확인일 2026-11-26
 - [Real Madrid contract policy: agreeing extension with key starter](https://www.si.com/soccer/real-madrid-contract-policy-agreeing-extension-key-starter) — SI, 2025-07-19 보도, 확인일 2026-11-26
 - [Real Madrid Prepares Thibaut Courtois Contract Extension Through 2028](https://www.beinsports.com/en-us/soccer/la-liga/articles/real-madrid-prepares-thibaut-courtois-contract-extension-through-2028-2026-09-13) — beIN SPORTS, 2026-09-13 보도, 확인일 2026-11-26
 - [[오피셜] 레알 마드리드, 뒷문 철저히 지킨다…쿠르투아와 재계약 발표, 2028년까지 동행](https://www.spotvnews.co.kr/news/articleView.html?idxno=1021034) — 스포티비뉴스, 2026-11-20 보도, 확인일 2026-11-26
 
-정보 기준일: 2026-11-26. 기록은 구단 공식 집계를 따르며, 시즌이 진행되면 바뀝니다.
+정보 기준일: 2026-12-10. 기록은 구단 공식 집계를 따르며, 시즌이 진행되면 바뀝니다.
