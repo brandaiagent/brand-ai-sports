@@ -214,6 +214,13 @@ const catSlug = c => 'cat-' + crypto.createHash('sha1').update(String(c).normali
 const catCount = new Map();
 posts.forEach(p => catCount.set(p.category, (catCount.get(p.category) || 0) + 1));
 const hasCatPage = c => (catCount.get(c) || 0) >= 2;
+// 다른 사이트 연결 글(2026-12-10): .tools/crosslinks.py 가 만든 crosslinks.json (주제어 2개 이상 겹치는 글만, 최대 2개)
+const CROSS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'crosslinks.json'), 'utf8')); } catch (e) { return {}; } })();
+const crossHtml = p => {
+  const c = CROSS[p.slug] || [];
+  if (!c.length) return '';
+  return `<section class="related"><h2>다른 사이트에서 같이 보면 좋은 글</h2><ul>${c.map(x => `<li><a href="${esc(x.url)}">${esc(x.title)}</a> <small style="color:var(--ink-muted)">· ${esc(x.site)}</small></li>`).join('')}</ul></section>`;
+};
 const relatedHtml = p => {
   const rel = posts.filter(x => x !== p && x.category === p.category).slice(0, 3);
   if (!rel.length) return '';
@@ -512,6 +519,7 @@ function postPage(p) {
       <div id="content-area">${p.html}</div>
       ${SHARE_HTML}
       ${relatedHtml(p)}
+      ${crossHtml(p)}
     </article>
   </div>
   <footer class="site-footer"><span class="f-logo">${SITE_NAME}</span><span>${esc(FOOTER_TAGLINE)}</span></footer>
