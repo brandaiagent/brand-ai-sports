@@ -387,8 +387,8 @@ function refLinks(p) {
 
 // 검증 정보 카드(2026-12-10, 쇼핑 사이트와 같은 형식): 기준일·출처 수·작성 방식·사실/의견·광고·정정
 function trustCard(p) {
-  const dm = (p.text.match(/정보 기준일[:：]\s*(\d{4}-\d{2}-\d{2})/) || [])[1];
-  const dataDate = dm ? dm.replace(/-/g, '.') : formatDate(p.updated || p.date);
+  const dm = p.text.match(/정보 기준일[:：]\s*(\d{4})(?:-|년\s*)(\d{1,2})(?:-|월\s*)(\d{1,2})/);
+  const dataDate = dm ? `${dm[1]}.${dm[2].padStart(2, '0')}.${dm[3].padStart(2, '0')}` : formatDate(p.updated || p.date);
   const nSrc = refLinks(p).length;
   const rows = [
     ['글 성격', '공식자료 정리 — 공식 발표·공개 자료를 확인해 정리한 글'],
