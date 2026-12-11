@@ -665,5 +665,6 @@ fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ 
   fs.writeFileSync(path.join(OUT, 'search', 'index.html'), trustPage({ slug: 'search', title: '통합 검색 — 쇼핑·교육·스포츠·디지털', desc: 'Brand Ai Hub 4개 분야(쇼핑·교육·스포츠·디지털) 글을 제목·주제어로 한 번에 찾습니다.', body: HUB.searchBody(false) })
     .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />'));
 }
+HUB.headerSearch(); // 모든 페이지 상단 검색창(2026-12-11)
 console.log(`빌드 완료: 글 ${posts.length}개, 신뢰 페이지 ${TRUST.length}개, 카테고리 페이지 ${CAT_PAGES.length}개 → ${OUT}/ (sitemap.xml, robots.txt, posts.json 포함)`);
 if (!CONTACT) console.log('주의: site.config.json의 contactEmail이 비어 있어 문의 페이지를 만들지 않았습니다.');
