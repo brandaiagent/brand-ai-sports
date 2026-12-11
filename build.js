@@ -559,10 +559,13 @@ for (const t of CAT_PAGES) {
 const homeLd = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL + '/', name: SITE_NAME, description: SITE_DESC, inLanguage: 'ko',
     publisher: { '@id': SITE_URL + '/#organization' } },
-  Object.assign({ '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL + '/', logo: DEFAULT_OG },
+  Object.assign({ '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL + '/', logo: DEFAULT_OG, description: SITE_DESC },
     SAME_AS.length ? { sameAs: SAME_AS } : {}, OPERATOR ? { founder: { '@type': 'Person', name: OPERATOR } } : {}),
   { '@type': 'ItemList', itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/p/${p.slug}/`, name: p.title })) }
 ] };
+// 홈 자주 묻는 질문(site.config.json homeFaq): 화면에 보이는 FAQ + FAQPage 구조화 데이터
+const HOME_FAQ = (CONFIG.homeFaq || []).filter(f => f && f.q && f.a);
+if (HOME_FAQ.length) homeLd['@graph'].push({ '@type': 'FAQPage', mainEntity: HOME_FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 // 홈 글 목록을 HTML에 미리 그려 둡니다. (자바스크립트를 실행하지 않는 크롤러·심사자도 글 목록을 볼 수 있게)
 // index.html 의 renderGrid 와 같은 모양이며, 스크립트가 돌면 같은 내용으로 다시 그려집니다.
 const HOME_COLORS = ['#2f6b5e', '#b5562f', '#3b5ea8', '#a8456f', '#7a5a1e', '#5b4a9e'];
@@ -576,7 +579,7 @@ const staticGrid = (homeCats.length > 1
   `<div class="post-grid ${posts.length > 2 ? 'has-feature' : ''}">` + posts.map(p => {
     const t = homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover'));
     const d = getField(p.text, 'description');
-    return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="" loading="lazy" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
+    return `<a class="post-card" href="/p/${p.slug}/" style="--c:${homeColor[p.category]}"><div class="card-thumb">${t ? `<img src="${esc(t)}" alt="${esc(p.title)} 대표 이미지" loading="lazy" />` : `<span class="card-initial">${esc(p.title.charAt(0))}</span>`}</div><div class="card-body"><span class="card-tag">${esc(p.category)}</span><h2 class="card-title">${esc(p.title)}</h2>${d ? `<p class="card-desc">${esc(d)}</p>` : ''}<div class="card-footer"><span>${p.date ? formatDate(p.date) : ''}</span></div></div></a>`;
   }).join('') + '</div>';
 const homeHead = `  ${REDIRECT_JS}
   ${ADSENSE_HEAD ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">` : ''}
@@ -604,6 +607,7 @@ home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...
 }
 home = home.replace('<main id="app">', HUB.services + HUB.labTeaser(null) + `<div class="hub-sec hub-latest"><div class="hub-h"><div><small>LATEST</small><h2>최신 글</h2><p>탭을 누르면 분류별로 볼 수 있습니다.</p></div></div></div>` + '<main id="app">');
 home = home.replace('</main>', '</main>\n' + HUB.todayList + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 정책'], ['/trust/', '신뢰 데이터']]));
+if (HOME_FAQ.length) { const faqHtml = `<section class="hub-sec hub-faq"><h2>자주 묻는 질문</h2>${HOME_FAQ.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</section>`; home = home.replace(/<section class="hub-sec"><div class="hub-about">[\s\S]*?<\/section>/, m => m + faqHtml); }
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
