@@ -6,3 +6,9 @@
 
 /feed.xml
   X-Robots-Tag: noindex
+
+/search.json
+  Access-Control-Allow-Origin: *
+
+/hub-summary.json
+  Access-Control-Allow-Origin: *

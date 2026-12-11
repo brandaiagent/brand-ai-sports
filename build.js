@@ -83,7 +83,7 @@ const REDIRECT_JS = REDIRECT_HOSTS.length
 const OUT = 'dist';
 const SOURCE_DIRS = ['.', 'posts'];
 const DEFAULT_OG = `${SITE_URL}/images/og-cover-v1.jpg`; // 대표 이미지가 없는 페이지의 공유 미리보기
-const SKIP = new Set(['dist', 'node_modules', 'posts', 'build.js', 'package.json', 'package-lock.json', 'vercel.json', 'site.config.json', 'functions']);
+const SKIP = new Set(['dist', 'node_modules', 'posts', 'build.js', 'package.json', 'package-lock.json', 'vercel.json', 'site.config.json', 'functions', 'hub.js']);
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -529,6 +529,10 @@ function postPage(p) {
 </body>
 </html>`;
 }
+// 4개 사이트 공통 허브(홈 섹션·신뢰 데이터·통합 검색) — 2026-12-11
+const HUB = require('./hub.js')({ OUT, SITE_URL, posts, esc, formatDate, getField });
+TRUST.push({ slug: 'trust', nav: '신뢰 데이터', title: '신뢰 데이터 센터 — 글별 근거·출처·기준일·제휴 현황', desc: `${SITE_NAME}의 모든 글을 근거 종류·원문 출처 수·정보 기준일·마지막 수정일·제휴 여부로 공개합니다.`,
+  body: HUB.trustBody(TRUST.filter(t => ['editorial', 'disclosure'].includes(t.slug)).map(t => [`/${t.slug}/`, t.title])), last: new Date().toISOString() });
 for (const p of posts) {
   const dir = path.join(OUT, 'p', p.slug);
   fs.mkdirSync(dir, { recursive: true });
@@ -591,6 +595,9 @@ const homeHead = `  ${REDIRECT_JS}
 let home = indexSrc.replace(/\s*<meta name="description"[^>]*>/, '').replace(/\s*<meta property="og:(type|site_name|title|description|url)"[^>]*>/g, '').replace('</head>', homeHead);
 if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...</div>')) console.warn('경고: index.html 에서 글 목록 자리를 찾지 못했습니다.');
 home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
+home = home.replace('<!--hero-extra-->', HUB.heroExtra);
+home = home.replace('<main id="app">', HUB.services + HUB.insight + HUB.labTeaser(null) + `<div class="hub-sec hub-latest"><div class="hub-h"><div><small>LATEST</small><h2>최신 글</h2><p>탭을 누르면 분류별로 볼 수 있습니다.</p></div></div></div>` + '<main id="app">');
+home = home.replace('</main>', '</main>\n' + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 정책'], ['/trust/', '신뢰 데이터']]));
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
@@ -639,5 +646,12 @@ const slimText = p => {
 };
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ name: p.name, text: slimText(p), slug: p.slug }))));
 
+// ---------- 통합 검색(/search/) — 2026-12-11 ----------
+{
+  fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(HUB.searchIndex()));
+  fs.mkdirSync(path.join(OUT, 'search'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'search', 'index.html'), trustPage({ slug: 'search', title: '통합 검색 — 쇼핑·교육·스포츠·디지털', desc: 'Brand Ai Hub 4개 분야(쇼핑·교육·스포츠·디지털) 글을 제목·주제어로 한 번에 찾습니다.', body: HUB.searchBody(false) })
+    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />'));
+}
 console.log(`빌드 완료: 글 ${posts.length}개, 신뢰 페이지 ${TRUST.length}개, 카테고리 페이지 ${CAT_PAGES.length}개 → ${OUT}/ (sitemap.xml, robots.txt, posts.json 포함)`);
 if (!CONTACT) console.log('주의: site.config.json의 contactEmail이 비어 있어 문의 페이지를 만들지 않았습니다.');
