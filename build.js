@@ -532,7 +532,7 @@ function postPage(p) {
 // 4개 사이트 공통 허브(홈 섹션·신뢰 데이터·통합 검색) — 2026-12-11
 const HUB = require('./hub.js')({ OUT, SITE_URL, posts, esc, formatDate, getField });
 TRUST.push({ slug: 'trust', nav: '신뢰 데이터', title: '신뢰 데이터 센터 — 글별 근거·출처·기준일·제휴 현황', desc: `${SITE_NAME}의 모든 글을 근거 종류·원문 출처 수·정보 기준일·마지막 수정일·제휴 여부로 공개합니다.`,
-  body: HUB.trustBody(TRUST.filter(t => ['editorial', 'disclosure'].includes(t.slug)).map(t => [`/${t.slug}/`, t.title])), last: new Date().toISOString() });
+  body: HUB.trustBody(TRUST.filter(t => ['editorial', 'disclosure'].includes(t.slug)).map(t => [`/${t.slug}/`, t.title])) });
 for (const p of posts) {
   const dir = path.join(OUT, 'p', p.slug);
   fs.mkdirSync(dir, { recursive: true });
@@ -614,6 +614,12 @@ const urls = [`<url><loc>${SITE_URL}/</loc></url>`].concat(posts.map(p => {
   { const k = kstIso(p.updated || p.date); if (k) last = `<lastmod>${k.slice(0, 10)}</lastmod>`; }
   return `<url><loc>${SITE_URL}/p/${p.slug}/</loc>${last}</url>`;
 }), TRUST.concat(CAT_PAGES).map(t => `<url><loc>${SITE_URL}/${t.slug}/</loc></url>`));
+{ // 사이트맵 수정일 보강(2026-12-11): 홈·신뢰 데이터·카테고리 = 해당 글 중 가장 최근 수정일. 근거 없는 날짜는 넣지 않습니다.
+  const lm = list => { const d = list.map(p => kstIso(p.updated || p.date)).filter(Boolean).sort().pop(); return d ? d.slice(0, 10) : ''; };
+  const live = posts.filter(p => !p.noindex), ALL = lm(live);
+  const catOf = new Map(CAT_PAGES.map(t => [`${SITE_URL}/${t.slug}/`, lm(live.filter(p => p.category === t.title))]));
+  for (let i = 0; i < urls.length; i++) { if (urls[i].includes('<lastmod>')) continue; const loc = (urls[i].match(/<loc>([^<]+)<\/loc>/) || [])[1]; const d = loc === `${SITE_URL}/` || loc === `${SITE_URL}/trust/` ? ALL : catOf.get(loc); if (d) urls[i] = urls[i].replace('</loc>', `</loc><lastmod>${d}</lastmod>`); }
+}
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 // 검색용 크롤러는 허용, AI 학습용 크롤러는 차단
