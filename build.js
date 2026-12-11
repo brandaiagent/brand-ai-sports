@@ -595,7 +595,13 @@ const homeHead = `  ${REDIRECT_JS}
 let home = indexSrc.replace(/\s*<meta name="description"[^>]*>/, '').replace(/\s*<meta property="og:(type|site_name|title|description|url)"[^>]*>/g, '').replace('</head>', homeHead);
 if (!home.includes('<div class="state-msg">글 목록을 조회 중입니다...</div>')) console.warn('경고: index.html 에서 글 목록 자리를 찾지 못했습니다.');
 home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...</div>', posts.length ? staticGrid : '<div class="state-msg">글 목록을 조회 중입니다...</div>');
-home = home.replace('<!--hero-extra-->', HUB.heroExtra);
+// 첫 화면 C안(2026-12-11): 가장 최근 글(사진 있는 글) 커버 + 검색
+{
+  const th = p => homeThumb(getField(p.text, 'thumbnail') || getField(p.text, 'image') || getField(p.text, 'cover'));
+  const cp = posts.filter(p => !p.noindex && th(p)).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+  const COVER = cp ? HUB.cover('오늘의 스포츠', HUB.coverCard({ u: `/p/${cp.slug}/`, t: cp.title, d: getField(cp.text, 'description'), i: th(cp), c: cp.category }, 'NEW')) : '';
+  home = home.replace(/<section class="promo-banner" id="promo-section">[\s\S]*?<\/section>/, () => COVER || `<section class="promo-banner" id="promo-section">${HUB.heroExtra}</section>`);
+}
 home = home.replace('<main id="app">', HUB.services + HUB.labTeaser(null) + `<div class="hub-sec hub-latest"><div class="hub-h"><div><small>LATEST</small><h2>최신 글</h2><p>탭을 누르면 분류별로 볼 수 있습니다.</p></div></div></div>` + '<main id="app">');
 home = home.replace('</main>', '</main>\n' + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 정책'], ['/trust/', '신뢰 데이터']]));
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
