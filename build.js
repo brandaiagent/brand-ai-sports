@@ -603,7 +603,7 @@ home = home.replace('<div class="state-msg">글 목록을 조회 중입니다...
   home = home.replace(/<section class="promo-banner" id="promo-section">[\s\S]*?<\/section>/, () => COVER || `<section class="promo-banner" id="promo-section">${HUB.heroExtra}</section>`);
 }
 home = home.replace('<main id="app">', HUB.services + HUB.labTeaser(null) + `<div class="hub-sec hub-latest"><div class="hub-h"><div><small>LATEST</small><h2>최신 글</h2><p>탭을 누르면 분류별로 볼 수 있습니다.</p></div></div></div>` + '<main id="app">');
-home = home.replace('</main>', '</main>\n' + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 정책'], ['/trust/', '신뢰 데이터']]));
+home = home.replace('</main>', '</main>\n' + HUB.todayList + HUB.trustHome + HUB.about(`${SITE_NAME} 소개`, SITE_DESC, [['/about/', '소개'], ['/editorial/', '편집 원칙'], ['/disclosure/', '광고·제휴 정책'], ['/trust/', '신뢰 데이터']]));
 home = home.replace('</footer>', '</footer>\n  ' + trustNav());
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
