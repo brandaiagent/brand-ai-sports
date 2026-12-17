@@ -246,7 +246,7 @@ if(!v){L.innerHTML='';N.textContent='';if(H)H.hidden=true;return}
 var ws=v.split(/\\s+/),r=I.map(function(p){var t=p.t.toLowerCase(),all=(p.t+' '+p.d+' '+p.c+' '+p.k).toLowerCase(),sc=0;for(var i=0;i<ws.length;i++){var w=ws[i];if(all.indexOf(w)<0)return null;sc+=t.indexOf(w)>-1?3:1}return{p:p,s:sc+(p.y||0)+(p.me?.5:0)}}).filter(Boolean).sort(function(a,b){return b.s-a.s});
 N.textContent=r.length?'“'+q.value.trim()+'” 관련 글 '+r.length+'편':'“'+q.value.trim()+'”에 맞는 글이 아직 없습니다. 단어를 줄이거나 다른 말로 찾아보세요.';
 L.innerHTML=r.slice(0,60).map(function(o){var p=o.p;return '<li><span class="st">'+e(p.sn)+'</span>'+(p.y?'<em>비교·추천</em>':'')+'<a href="'+e(p.href)+'">'+e(p.t)+'</a><small>'+e(p.c)+(p.m?' · 수정 '+e(p.m):'')+' — '+e(p.d)+'</small></li>'}).join('');
-if(H){H.hidden=false;H.innerHTML='<a href="/hotdeals/?q='+encodeURIComponent(q.value.trim())+'">“'+e(q.value.trim())+'” 할인 상품은 오늘의 핫딜에서 찾기 &rarr;</a> <small>(제휴 링크)</small>'}}
+if(H){H.hidden=true}}
 q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('.sr-chip'),function(b){b.onclick=function(){q.value=b.textContent;run()}});
 try{var q0=new URLSearchParams(location.search).get('q');if(q0)q.value=q0}catch(x){}
 var left=S.length;S.forEach(function(s){fetch((s.me?'':s.u)+'/search.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){d.forEach(function(p){p.sn=s.n;p.me=s.me;p.href=/^https?:/.test(p.u)?p.u:(s.me?'':s.u)+p.u;I.push(p)});ok.push(s.n)}).catch(function(){}).then(function(){if(--left===0&&!I.length)N.textContent='검색 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';run()})})})();</script>`;
