@@ -6,6 +6,8 @@ category: "스포츠"
 description: "2026년 11월 18일 기준 로베르트 모레노 임시 감독 체제의 6경기 성적과 카타르전 승리 결과, 대한축구협회의 향후 거취 결정 절차를 정리합니다."
 affiliate: false
 image: /images/moreno-interim-manager-record-future-thumb-p.webp
+keyword: "모레노 임시 감독"
+related: "모레노 감독 성적, 모레노 임시 감독 연장, 축구 대표팀 임시 감독, 카타르전 결과"
 type: "정리"
 basis: "일간스포츠·톱스타뉴스·뉴시스·스포츠한국·스포티비뉴스·동아일보 등 자료"
 ---
