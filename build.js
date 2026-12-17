@@ -275,6 +275,7 @@ const TRUST = [
     body: `<h2>어떤 곳인가요</h2>${paraHtml(CONFIG.aboutParagraphs && CONFIG.aboutParagraphs.length ? CONFIG.aboutParagraphs : [SITE_DESC])}
 <h2>글은 어떻게 만드나요</h2><p>글 작성과 확인 방식은 <a href="/editorial/">편집 원칙</a>에 자세히 적어 두었습니다.</p>${HAS_AFFILIATE ? '<p>제휴 링크가 있는 글에는 맨 위에 수수료 안내가 표시됩니다. 자세한 내용은 <a href="/disclosure/">광고·제휴 정책</a>을 확인해 주세요.</p>' : ''}
 ${CONFIG.aboutTopics && CONFIG.aboutTopics.length ? `<h2>무엇을 다루나요</h2>${listHtml(CONFIG.aboutTopics)}` : ''}
+${(CONFIG.aboutSections || []).map(sec => `<h2>${esc(sec.h)}</h2>${paraHtml(sec.p)}${sec.links ? '<ul>' + sec.links.map(([u, t, d]) => `<li><a href="${esc(u)}">${esc(t)}</a>${d ? ' — ' + esc(d) : ''}</li>`).join('') + '</ul>' : ''}`).join('\n')}
 <h2>운영</h2>${CONFIG.operatorParagraphs && CONFIG.operatorParagraphs.length ? paraHtml(CONFIG.operatorParagraphs) : `<p>이 사이트의 운영 주체는 ${esc(SITE_NAME)}입니다.</p>`}${ADSENSE_HEAD || HAS_AFFILIATE ? `<p>사이트 운영비는 ${[ADSENSE_HEAD ? 'Google AdSense 광고' : '', HAS_AFFILIATE ? '일부 글의 제휴 링크' : ''].filter(Boolean).join('와 ')}로 충당합니다.</p>` : ''}${CONTACT ? '<p>문의는 <a href="/contact/">문의 페이지</a>를 이용해 주세요.</p>' : ''}` },
   { slug: 'editorial', nav: '편집 원칙', title: '편집 원칙', desc: `${SITE_NAME}가 글을 쓰고 확인하는 방식입니다.`,
     body: `<h2>글 작성 방식</h2><ul><li>AI 도구로 초안을 만들고, 공식 자료·기사 원문과 대조해 발행합니다. 운영자가 발행된 글을 점검하고, 틀린 내용은 확인 즉시 정정합니다.</li>${(CONFIG.editorialPoints || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -289,7 +290,7 @@ ${CONFIG.aboutTopics && CONFIG.aboutTopics.length ? `<h2>무엇을 다루나요<
 ${ADSENSE_HEAD ? '<h2>디스플레이 광고</h2><p>이 사이트에는 Google AdSense 광고가 표시됩니다. 광고는 Google이 자동으로 고르며, 운영자가 특정 광고주를 고르거나 광고 내용을 보증하지 않습니다. 광고와 본문은 구분되도록 표시합니다.</p>' : ''}
 <h2>평가의 독립성</h2><p>수수료가 있는지, 얼마인지에 따라 제품 평가나 순서를 바꾸지 않는 것을 원칙으로 합니다. 일반적으로 이용자가 제휴 링크로 구매해도 추가 비용은 없습니다.</p>
 <h2>출처</h2><p>글에 쓴 정보의 출처는 본문에 표시하며, 출처를 확인하지 못한 내용은 쓰지 않습니다.</p>`
-      : `<h2>광고·제휴 현황</h2><p>현재 이 사이트에는 광고나 제휴 링크가 없습니다. 앞으로 생기면 해당 글 맨 위에 명확히 표시하고 이 페이지를 갱신합니다.</p>
+      : `<h2>광고·제휴 현황</h2>${ADSENSE_HEAD ? '<p>이 사이트는 Google AdSense 광고를 게재합니다. 광고는 Google이 자동으로 배치하며, 광고 내용은 글의 주제 선정이나 내용에 영향을 주지 않습니다.</p><p>이 사이트의 글에는 제휴(수수료) 링크를 넣지 않습니다. 앞으로 생기면 해당 글 맨 위에 명확히 표시하고 이 페이지를 갱신합니다.</p>' : '<p>현재 이 사이트에는 광고나 제휴 링크가 없습니다. 앞으로 생기면 해당 글 맨 위에 명확히 표시하고 이 페이지를 갱신합니다.</p>'}
 <h2>출처</h2><p>글에 쓴 정보의 출처는 본문에 표시하며, 출처를 확인하지 못한 내용은 쓰지 않습니다.</p>` },
   { slug: 'privacy', nav: '개인정보처리방침', title: '개인정보처리방침', desc: `${SITE_NAME}의 개인정보 처리 방식입니다.`,
     body: `<h2>수집하는 정보</h2><p>이 사이트에는 회원가입, 댓글, 결제 기능이 없으며 이용자가 직접 입력하는 개인정보를 수집하지 않습니다.${CONTACT ? ' 이메일로 문의하시면 보내 주신 이메일 주소와 문의 내용이 운영자에게 전달됩니다.' : ''}</p>
