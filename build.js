@@ -242,7 +242,7 @@ function brandHome(src) {
   const jsStr = v => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   const swaps = [
     ['<title>Brand Ai Agent - 쇼핑 큐레이션</title>', `<title>${esc(SITE_NAME)} - ${esc(HOME_OG_SUFFIX)}</title>`],
-    ['<a class="logo" onclick="goHome()">Brand Ai Agent</a>', `<a class="logo" onclick="goHome()">${esc(SITE_NAME)}</a>`],
+    ['<a class="logo" onclick="goHome()">Brand Ai Agent</a>', `<a class="logo" href="/" onclick="goHome();return false">${esc(SITE_NAME)}</a>`],
     ['<h1>오래 쓸 물건을,<br>합리적인 가격에.</h1>', `<h1>${HERO_TITLE_HTML}</h1>`],
     ['<p>Brand Ai Agent가 가격 대비 만족도가 높은 제품만 골라 정리합니다.</p>', `<p>${esc(HERO_DESC)}</p>`],
     ['<span class="f-logo">Brand Ai Agent</span><span>가격 대비 만족도 높은 제품 큐레이션</span>', `<span class="f-logo">${esc(SITE_NAME)}</span><span>${esc(FOOTER_TAGLINE)}</span>`],
@@ -670,6 +670,18 @@ fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts.map(p => ({ 
     .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />'));
 }
 HUB.headerSearch(); // 모든 페이지 상단 검색창(2026-12-11)
+// 2026-12-17 7일 복구: 홈·카테고리 카드가 1080px 원본 썸네일을 받아 모바일이 느렸음(Lighthouse 930KiB 낭비).
+// images/sm/ 의 600px 썸네일로 바꿔 줍니다. 글 본문·공유 이미지(og:image)는 원본 그대로.
+try { require('child_process').execSync('python3 .tools/small-thumbs.py images', { stdio: 'ignore' }); } catch (e) { console.warn('작은 썸네일 생성 건너뜀:', e.message); }
+if (fs.existsSync('images/sm')) {
+  fs.cpSync('images/sm', path.join(OUT, 'images', 'sm'), { recursive: true });
+  const SM = new Set(fs.readdirSync('images/sm'));
+  const smallify = f => { if (!fs.existsSync(f)) return; const s0 = fs.readFileSync(f, 'utf8');
+    const s1 = s0.replace(/(src="|"thumb":"|thumb: ?'|thumb: ?")(?:https:\/\/[^"'\/]+)?\.?\/images\/([^"'\/]+-thumb-p\.webp)/g, (m, pre, name) => SM.has(name) ? `${pre}/images/sm/${name}` : m);
+    if (s1 !== s0) fs.writeFileSync(f, s1); };
+  smallify(path.join(OUT, 'index.html'));
+  if (fs.existsSync(path.join(OUT, 'c'))) for (const d of fs.readdirSync(path.join(OUT, 'c'))) smallify(path.join(OUT, 'c', d, 'index.html'));
+}
 console.log(`빌드 완료: 글 ${posts.length}개, 신뢰 페이지 ${TRUST.length}개, 카테고리 페이지 ${CAT_PAGES.length}개 → ${OUT}/ (sitemap.xml, robots.txt, posts.json 포함)`);
 if (!CONTACT) console.log('주의: site.config.json의 contactEmail이 비어 있어 문의 페이지를 만들지 않았습니다.');
 // CSS 캐시 버전 자동(2026-12-12): hub.css 내용 해시로 ?v= 를 바꿔 휴대폰이 옛 CSS를 쓰지 않게 함

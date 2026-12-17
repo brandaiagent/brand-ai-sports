@@ -190,7 +190,7 @@
       html += `<div class="post-grid ${activeFilter === '전체' && visible.length > 2 ? 'has-feature' : ''}">`;
       visible.forEach(({ post, idx }) => {
         const thumb = post.thumb
-          ? `<img src="${escapeHtml(post.thumb)}" alt="${escapeHtml(post.title)} 대표 이미지" loading="lazy" onerror="this.parentNode.innerHTML='<span class=card-initial>${escapeHtml(post.title.charAt(0))}</span>'" />`
+          ? `<img src="${escapeHtml(String(post.thumb).replace(/\/images\/([^\/]+-thumb-p\.webp)$/, '/images/sm/$1'))}" alt="${escapeHtml(post.title)} 대표 이미지" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${escapeHtml(post.thumb)}'" />`
           : `<span class="card-initial">${escapeHtml(post.title.charAt(0))}</span>`;
         const href = post.slug ? `/p/${post.slug}/` : '#';
         const click = post.slug ? '' : ` onclick="viewPost(${idx}); return false;"`;

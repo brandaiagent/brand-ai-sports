@@ -122,7 +122,7 @@ ${kw.length ? `<p class="hero-kw" aria-label="추천 검색어">${kw.map(k => `<
   const newList = (() => {
     const L = live.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
     if (!L.length) return '';
-    return `<div class="hc-new"><div class="hc-sh"><div><small>LATEST</small><h2>오늘 새 글</h2></div><a href="#app">전체 보기 →</a></div>${L.map((p, k) => `<a href="/p/${esc(p.slug)}/"><span class="n">${k + 1}</span>${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" width="76" height="76">` : ''}<span><b>${esc(p.title)}</b><small><em>${esc(p.category || '')}</em>${esc(formatDate(p.date))}</small></span></a>`).join('')}</div>`;
+    return `<div class="hc-new"><div class="hc-sh"><div><small>LATEST</small><h2>오늘 새 글</h2></div><a href="#app">오늘 새 글 전체 보기 →</a></div>${L.map((p, k) => `<a href="/p/${esc(p.slug)}/"><span class="n">${k + 1}</span>${p.thumb ? `<img src="${esc(p.thumb)}" alt="" loading="lazy" width="76" height="76">` : ''}<span><b>${esc(p.title)}</b><small><em>${esc(p.category || '')}</em>${esc(formatDate(p.date))}</small></span></a>`).join('')}</div>`;
   })();
   const cover = (title, card) => `<section class="hub-cover" id="promo-section"><p class="hc-kick">${esc(me.desc)}</p><div class="hc-top"><h1><span class="sr-only">${esc(me.brand)} — </span>${esc(title)}</h1><time id="hc-date"></time></div>
 ${card}
@@ -192,7 +192,7 @@ ${newList}</section>
   const labTeaser = lab => {
     const cards = pickCards();
     const nP = cards.reduce((a, c) => a + c.n, 0);
-    const head = `<div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">${cards.length ? '시험 점수로 고른 1위' : '공식 시험 데이터로 제품 비교'}</h2><p>${cards.length ? `비교글 ${cards.length}개 · 제품 ${nP}개 · 공식 시험값으로 계산` : '한국소비자원 시험값으로 같은 기준 비교'}</p></div><a class="hub-more" href="${cards.length ? '/lab/' : SITES[0].url + '/lab/'}">전체 보기</a></div>`;
+    const head = `<div class="hub-h"><div><small>PRODUCT LAB</small><h2 id="hub-lab-h">${cards.length ? '시험 점수로 고른 1위' : '공식 시험 데이터로 제품 비교'}</h2><p>${cards.length ? `비교글 ${cards.length}개 · 제품 ${nP}개 · 공식 시험값으로 계산` : '한국소비자원 시험값으로 같은 기준 비교'}</p></div><a class="hub-more" href="${cards.length ? '/lab/' : SITES[0].url + '/lab/'}">PRODUCT LAB 전체 보기</a></div>`;
     if (!cards.length) return `<section class="hub-sec" aria-labelledby="hub-lab-h">${head}</section>`;
     return `<section class="hub-sec" aria-labelledby="hub-lab-h">${head}
 <div class="hub-lab">${cards.slice(0, 6).map(c => `<a href="${esc(c.u)}">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy" width="96" height="96">` : ''}<div><b>${esc(c.name)} <em>${c.n}개 비교</em></b><span class="k"><i>1위</i>${esc(c.top)}</span><span class="s">${c.sc}<small>점</small></span></div></a>`).join('')}</div></section>`;
