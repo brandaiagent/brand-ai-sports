@@ -258,7 +258,7 @@ function brandHome(src) {
 }
 const indexSrc = brandHome(fs.readFileSync('index.html', 'utf8'));
 const style = (indexSrc.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
-const fontLinks = (indexSrc.match(/<link rel="stylesheet"[^>]*>/g) || []).join('\n  ');
+const fontLinks = (indexSrc.match(/<link rel="preconnect"[^>]*>|<link rel="preload" as="style"[^>]*><noscript>[\s\S]*?<\/noscript>|<link rel="stylesheet"[^>]*>/g) || []).join('\n  ');
 
 // ---------- 신뢰 페이지 (소개·편집 원칙·광고 정책·개인정보·약관·문의) ----------
 const CONTACT = (CONFIG.contactEmail || '').trim();
