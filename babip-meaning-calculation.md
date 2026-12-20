@@ -1,7 +1,7 @@
 ---
 title: "BABIP 뜻과 계산법, 3할 기준으로 운과 실력 가르기"
 date: 2026-11-30T09:05:00
-updated: 2026-12-08T16:38:20
+updated: 2026-12-20T20:58:10
 category: "스포츠"
 description: "BABIP는 홈런·삼진을 빼고 그라운드 안으로 들어간 타구 가운데 안타가 된 비율입니다. 계산식 (안타-홈런)/(타수-삼진-홈런+희생플라이), 리그 평균 .300의 의미, 타자와 투수를 다르게 읽는 법을 정리했습니다."
 affiliate: false
@@ -16,6 +16,7 @@ basis: "FanGraphs·MLB.com 자료, KBO 공식 기록실 2026 정규시즌 팀 �
 > - BABIP는 **(안타−홈런) ÷ (타수−삼진−홈런+희생플라이)**로, 그라운드 안으로 들어간 타구가 안타가 된 비율입니다.
 > - MLB 기준 평균은 보통 **.300 안팎**이지만, KBO 공식 기록실 2026 정규시즌 합계로 직접 계산하면 **약 .317**로 더 높습니다.
 > - 2026 KBO 팀 BABIP는 **KT .341이 가장 높고 키움 .305가 가장 낮아**, 팀 타율 순서와 대체로 비슷하게 움직였습니다.
+> - 아래 **BABIP 계산기**에 기록 5개를 넣으면 값, KBO·MLB 평균과의 차이, 표본이 충분한지(타자 800·투수 2,000 인플레이 타구)를 한 번에 볼 수 있습니다.
 
 BABIP(Batting Average on Balls In Play)는 ==그라운드 안으로 날아간 타구 가운데 안타가 된 비율==입니다. 수비와 상관없는 홈런과 삼진을 빼고 계산하며, MLB 공식 용어 사전과 팬그래프는 리그 평균이 ==보통 .300 안팎==이라고 설명합니다.
 
@@ -72,6 +73,54 @@ KBO 공식 기록실의 2026 정규시즌 팀 타자 기록(안타·홈런·타�
 
 리그 합계 BABIP는 타자 쪽에서 계산한 값이지만, 리그 전체로 보면 투수들이 허용한 인플레이 타구 안타 비율과 같은 숫자입니다. 그래서 2026 KBO 투수의 BABIP가 .330을 넘으면 리그 평균보다 꽤 높은 것이고, .300 아래라면 수비 도움이나 운이 따랐을 가능성을 함께 의심해 볼 수 있습니다.
 
+## BABIP 계산기: 숫자 넣고 바로 판단하기
+
+선수 기록 페이지의 타수·안타·홈런·삼진·희생플라이를 넣으세요. 투수라면 '피'안타·피홈런·탈삼진 등 허용 기록을 같은 칸에 넣으면 됩니다. 통산 BABIP를 알면 함께 넣어 비교할 수 있습니다.
+
+<div class="calc" id="bb-tool" style="border:1px solid #ddd;border-radius:4px;padding:16px;margin:16px 0;background:#f5f7fb">
+<div style="margin-bottom:10px"><button type="button" data-role="h" style="padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;background:#3b5bdb;color:#fff;margin-right:6px">타자</button><button type="button" data-role="p" style="padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb">투수</button></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">
+<label>타수 <input type="number" min="0" data-k="ab" value="5047" style="width:100%;padding:6px;font-size:15px"></label>
+<label>안타 <input type="number" min="0" data-k="h" value="1441" style="width:100%;padding:6px;font-size:15px"></label>
+<label>홈런 <input type="number" min="0" data-k="hr" value="121" style="width:100%;padding:6px;font-size:15px"></label>
+<label>삼진 <input type="number" min="0" data-k="k" value="1094" style="width:100%;padding:6px;font-size:15px"></label>
+<label>희생플라이 <input type="number" min="0" data-k="sf" value="44" style="width:100%;padding:6px;font-size:15px"></label>
+<label>통산 BABIP(선택) <input type="number" min="0" max="1" step="0.001" data-k="car" placeholder="예: 0.320" style="width:100%;padding:6px;font-size:15px"></label>
+</div>
+<div data-out style="margin-top:12px;line-height:1.7"></div>
+</div>
+<script>(function(){
+var box=document.getElementById('bb-tool');if(!box)return;var isH=true;
+function v(k){var x=parseFloat(box.querySelector('[data-k="'+k+'"]').value);return isNaN(x)?NaN:x;}
+function f3(x){var t=x.toFixed(3);return x<1?t.slice(1):t;}
+function run(){
+var ab=v('ab'),h=v('h'),hr=v('hr'),k=v('k'),sf=v('sf'),car=v('car'),out=box.querySelector('[data-out]');
+if([ab,h,hr,k,sf].some(function(x){return isNaN(x)||x<0;})){out.textContent='다섯 칸을 0 이상 숫자로 채워 주세요.';return;}
+var num=h-hr,den=ab-k-hr+sf;
+if(hr>h){out.textContent='홈런이 안타보다 많을 수 없습니다.';return;}
+if(den<=0||num>den){out.textContent='인플레이 타구 수가 0 이하이거나 안타보다 적습니다. 숫자를 다시 확인해 주세요.';return;}
+var b=num/den,need=isH?800:2000,who=isH?'타자':'투수';
+var dk=b-0.317,dm=b-0.300;
+var html='<b style="font-size:18px">BABIP '+f3(b)+'</b> = '+num+' ÷ '+den+'<br>';
+html+='2026 KBO 평균(약 .317)보다 '+(dk>=0?'+':'')+(dk*1000).toFixed(0)+'리, MLB 기준(.300)보다 '+(dm>=0?'+':'')+(dm*1000).toFixed(0)+'리<br>';
+html+='인플레이 타구 '+den+'개 / '+who+' 안정 기준 약 '+need.toLocaleString()+'개: ';
+html+=den>=need?'<b>표본 충분</b><br>':'<b>표본 부족</b>(기준의 '+Math.round(den/need*100)+'%) — 운의 몫이 클 수 있습니다<br>';
+if(isH&&!isNaN(car)&&car>0&&car<1){var dc=b-car;html+='통산 '+f3(car)+' 대비 '+(dc>=0?'+':'')+(dc*1000).toFixed(0)+'리 → '+(Math.abs(dc)<0.020?'통산과 비슷한 수준':(dc>0?'통산보다 높아 앞으로 내려올 여지':'통산보다 낮아 앞으로 올라올 여지'))+'<br>';}
+if(!isH){html+=b>0.330?'리그 평균보다 꽤 높음 → 수비·운 영향 의심, FIP와 함께 보기':(b<0.300?'리그 평균보다 낮음 → 수비 도움이나 운이 따랐을 가능성':'리그 평균 근처');}
+out.innerHTML=html;}
+box.querySelectorAll('[data-role]').forEach(function(btn){btn.addEventListener('click',function(){isH=btn.getAttribute('data-role')<'i';box.querySelectorAll('[data-role]').forEach(function(o){var on=o.isSameNode(btn);o.style.background=on?'#3b5bdb':'#fff';o.style.color=on?'#fff':'#3b5bdb';});run();});});
+box.querySelectorAll('input').forEach(function(i){i.addEventListener('input',run);});
+run();})();</script>
+
+처음 들어 있는 숫자는 2026 KBO KT 팀 기록입니다(BABIP .341). 판단 문구의 기준은 이 글에서 직접 계산한 2026 KBO 평균 .317과 팬그래프의 표본 기준(타자 약 800개, 투수 약 2,000개)입니다. 통산 대비 ±20리 이내를 '비슷한 수준'으로 본 것은 이 글이 정한 읽기 편의용 구간이며, 공식 기준은 아닙니다.
+
+### 직접 넣어 본 두 가지 경우
+
+| 경우 | 입력 | BABIP | 읽는 법 |
+|---|---|---|---|
+| 시즌 초 4월 타자 | 80타수 30안타 2홈런 12삼진 1희생플라이 | 28 ÷ 67 = .418 | 인플레이 67개로 기준(800)의 8%. 타율 .375가 그대로 이어진다고 보기 어렵습니다 |
+| 2026 KBO 리그 전체 | 안타−홈런 11,911 / 분모 37,565 | .317 | 투수 쪽에서도 같은 값이라, 투수 BABIP를 볼 때 이 숫자가 기준선 |
+
 ## 타자와 투수는 다르게 읽는다
 
 팬그래프는 타자와 투수를 같은 잣대로 보지 말라고 강조합니다.
@@ -113,6 +162,10 @@ MLB 용어 사전과 팬그래프 모두 리그 평균을 보통 .300 안팎으�
 
 팬그래프에 따르면 타자는 인플레이 타구 약 800개, 투수는 약 2,000개가 쌓여야 안정됩니다.
 
+**투수 BABIP도 같은 식으로 계산하나요?**
+
+네. 피안타·피홈런·탈삼진처럼 투수가 허용한 기록을 같은 자리에 넣습니다. 위 계산기에서 '투수'를 누르면 표본 기준이 약 2,000개로 바뀝니다.
+
 **KBO 리그 평균 BABIP는 얼마인가요?**
 
 KBO 공식 기록실 2026 정규시즌 팀 기록 합계로 직접 계산하면 약 .317입니다. MLB에서 흔히 말하는 .300보다 높습니다.
@@ -126,10 +179,10 @@ KBO 공식 기록실 2026 정규시즌 팀 기록 합계로 직접 계산하면 
 
 ## 참고한 자료
 
-- [BABIP | Sabermetrics Library](https://library.fangraphs.com/offense/babip/) — FanGraphs, 확인일 2026-11-30
-- [BABIP (Pitching) | Sabermetrics Library](https://library.fangraphs.com/pitching/babip/) — FanGraphs, 확인일 2026-11-30
-- [Batting Average on Balls in Play (BABIP) | Glossary](https://www.mlb.com/glossary/advanced-stats/babip) — MLB.com, 확인일 2026-11-30
+- [BABIP | Sabermetrics Library](https://library.fangraphs.com/offense/babip/) — FanGraphs, 확인일 2026-12-20
+- [BABIP (Pitching) | Sabermetrics Library](https://library.fangraphs.com/pitching/babip/) — FanGraphs, 확인일 2026-12-20
+- [Batting Average on Balls in Play (BABIP) | Glossary](https://www.mlb.com/glossary/advanced-stats/babip) — MLB.com, 확인일 2026-12-20
 - [KBO 기록실 — 팀 기록(타자) 2026 정규시즌](https://www.koreabaseball.com/Record/Team/Hitter/Basic1.aspx) — 안타·홈런·타수·희생플라이, 삼진은 같은 기록실 두 번째 표, 확인일 2026-12-08
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-08. 2026 KBO 팀 BABIP는 KBO 기록실 팀 기록으로 직접 계산한 값입니다.
+정보 기준일: 2026-12-20(팬그래프·MLB 용어 사전 재확인). 2026 KBO 팀 BABIP는 KBO 기록실 팀 기록으로 직접 계산한 값입니다.
