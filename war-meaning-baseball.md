@@ -1,7 +1,7 @@
 ---
 title: "야구 WAR 뜻, 대체 선수보다 몇 승을 더 벌었나"
 date: 2026-11-28T21:00:00
-updated: 2026-12-07T19:40:00
+updated: 2026-12-21T12:50:00
 category: "스포츠"
 description: "WAR은 한 선수가 쉽게 구할 수 있는 대체 선수보다 팀에 몇 승을 더 안겨 줬는지 나타내는 숫자입니다. 계산 구조, 포지션 보정, 사이트마다 값이 다른 이유와 읽는 법을 정리했습니다."
 affiliate: false
@@ -10,7 +10,7 @@ keyword: "WAR 뜻"
 related: "야구 WAR 계산, 대체 선수, fWAR bWAR 차이, WAR 기준, 승리 기여도"
 intent: "정보 탐색형"
 type: "정리"
-basis: "MLB.com 용어 사전·Baseball-Reference.com WAR Explained·FanGraphs Sabermetrics Library(WAR·Positional Adjustment)"
+basis: "MLB.com 용어 사전·Baseball-Reference.com WAR Explained·FanGraphs Sabermetrics Library(WAR·Positional Adjustment)·KBO 누적 WAR은 스탯티즈 측정치(경향신문 인용, 위키트리 2026-12-11 보도)"
 ---
 야구 기록의 **WAR(Wins Above Replacement, 대체 선수 대비 승리 기여)은 한 선수가 쉽게 구할 수 있는 대체 선수보다 팀에 몇 승을 더 가져다줬는지**를 나타냅니다. MLB.com 용어 사전에 따르면 WAR은 타격, 주루, 수비를 모두 합쳐 선수의 가치를 한 숫자로 보여 주는 지표입니다.
 
@@ -88,6 +88,37 @@ WAR은 정답이 하나인 숫자가 아닙니다. MLB.com은 fWAR이 팬그래�
 
 베이스볼 레퍼런스는 2013년 팬그래프 등과 논의해 대체 선수 수준을 맞췄고, 그 결과 2013년 메이저리그 전체 WAR이 1,000이 되도록 조정했다고 설명합니다. 사이트끼리 기준을 맞추려는 노력은 있지만 세부 계산은 여전히 다릅니다.
 
+## KBO 누적 WAR로 읽기: 외국인 선수 순위
+
+WAR은 시즌마다 더할 수 있어서 '통산 활약도'를 비교할 때도 씁니다. 2026 골든글러브 1루수 부문을 받은 LG 오스틴 딘(유효표 337표 중 317표)을 두고, 경향신문이 스탯티즈 측정치로 역대 외국인 선수 누적 WAR을 비교했습니다(위키트리 2026-12-11 보도 인용).
+
+| 선수 | 누적 WAR(스탯티즈) | 비고 |
+|---|---|---|
+| 더스틴 니퍼트(투수) | 33.67 | 투타 통틀어 외국인 1위, 102승 51패 |
+| 멜 로하스 주니어(타자) | 31.88 | 외국인 타자 1위, 골든글러브 3회 |
+| 제이 데이비스(타자) | 29.04 | 외국인 타자 2위, 통산 979안타 |
+| 케이시 켈리(투수) | 25.30 | LG 소속 선수 최고, 6년 73승 46패 |
+| 오스틴 딘(타자) | 20.94 | 2023~2026년 4시즌, 골든글러브 3회 |
+| 로베르토 페타지니(타자) | 9.76 | LG 타자 2시즌 합산 |
+
+직접 계산해 보면, 오스틴의 4시즌 평균은 20.94 ÷ 4 ≈ **시즌당 5.2**입니다. 로하스와 차이는 31.88 − 20.94 = 10.94이니, 평균 페이스라면 10.94 ÷ 5.2 ≈ **2.1시즌**이 걸립니다. 보도가 "앞으로 2시즌 동안 평균치를 쌓으면 로하스에 도달할 수 있다"고 본 것과 맞는 계산입니다. ==골든글러브는 로하스와 똑같이 3회지만, 누적 WAR로는 아직 약 11 차이가 납니다.== 앞에서 본 것처럼 이 숫자도 스탯티즈 기준이라 다른 사이트 값과 섞으면 안 됩니다.
+
+<div class="calc" id="wr-tool" style="border:1px solid #ddd;border-radius:4px;padding:16px;margin:16px 0;background:#f5f7fb">
+<strong>누적 WAR 따라잡기 계산기</strong>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0">
+<button type="button" data-p="20.94,31.88,5.2" style="padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb">오스틴 → 로하스</button>
+<button type="button" data-p="20.94,33.67,5.2" style="padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb">오스틴 → 니퍼트</button>
+<button type="button" data-p="20.94,25.30,5.2" style="padding:6px 12px;font-size:15px;border-radius:16px;border:1px solid #3b5bdb;background:#fff;color:#3b5bdb">오스틴 → 켈리</button>
+</div>
+<label>현재 누적 <input data-k="now" type="number" step="0.01" value="20.94" style="width:80px;padding:6px;font-size:15px"></label>
+<label style="margin-left:6px">목표 <input data-k="goal" type="number" step="0.01" value="31.88" style="width:80px;padding:6px;font-size:15px"></label>
+<label style="margin-left:6px">시즌당 <input data-k="per" type="number" step="0.1" value="5.2" style="width:64px;padding:6px;font-size:15px"></label>
+<div data-out style="margin-top:12px;line-height:1.7"></div>
+</div>
+<script>(function(){var b=document.getElementById('wr-tool');if(!b)return;function v(k){return parseFloat(b.querySelector('[data-k="'+k+'"]').value);}function run(){var n=v('now'),g=v('goal'),p=v('per'),o=b.querySelector('[data-out]');if(isNaN(n)||isNaN(g)||isNaN(p)){o.textContent='숫자를 넣어 주세요.';return;}var gap=g-n;if(gap<0.005){o.textContent='이미 목표 이상입니다.';return;}if(!(p>0)){o.textContent='시즌당 WAR은 0보다 커야 합니다.';return;}var s=gap/p,full=Math.ceil(s-1e-9);o.innerHTML='남은 차이 <b>'+gap.toFixed(2)+'</b> ÷ 시즌당 '+p+' = <b>약 '+s.toFixed(1)+'시즌</b><br>시즌 단위로 보면 '+full+'시즌째에 넘어섭니다. 시즌당 1 낮으면 약 '+(p>1?(gap/(p-1)).toFixed(1)+'시즌':'계산 불가')+'.';}b.querySelectorAll('[data-p]').forEach(function(x){x.addEventListener('click',function(){var a=x.getAttribute('data-p').split(',');b.querySelector('[data-k="now"]').value=a[0];b.querySelector('[data-k="goal"]').value=a[1];b.querySelector('[data-k="per"]').value=a[2];run();});});b.querySelectorAll('input').forEach(function(i){i.addEventListener('input',run);});run();})();</script>
+
+시즌당 값은 오스틴의 4시즌 평균(약 5.2)을 기본으로 넣었습니다. 실제 WAR은 해마다 오르내리므로 앞으로의 성적을 예측하는 숫자가 아니라, '이 페이스라면 몇 시즌'을 보는 단순 나눗셈입니다.
+
 ## WAR을 읽을 때 주의할 점
 
 베이스볼 레퍼런스는 WAR이 근사치일 수밖에 없다며, 한 시즌 기준으로 두 선수 차이가 1~2승보다 작다면 확실한 차이로 보지 말라고 권합니다. 수비 지표가 들어가면 오차가 더 커진다는 설명도 덧붙였습니다.
@@ -99,6 +130,10 @@ WAR은 정답이 하나인 숫자가 아닙니다. MLB.com은 fWAR이 팬그래�
 7가지 야구 지표를 한 표로 비교하려면 [야구 기록 지표 사전](/p/baseball-stats-dictionary/)을 보세요.
 
 ## 자주 묻는 질문
+
+**KBO 외국인 선수 중 누적 WAR 1위는 누구인가요?**
+
+스탯티즈 측정치 기준으로 투수 더스틴 니퍼트가 33.67로 투타를 통틀어 1위, 타자는 멜 로하스 주니어가 31.88로 1위입니다(경향신문 인용, 위키트리 2026-12-11 보도).
 
 **WAR은 높을수록 좋은 건가요?**
 
@@ -138,8 +173,9 @@ MLB.com에 따르면 fWAR은 팬그래프, bWAR(rWAR)은 베이스볼 레퍼런�
 
 - [Wins Above Replacement (WAR)](https://www.mlb.com/glossary/advanced-stats/wins-above-replacement) — MLB.com 용어 사전, 확인일 2026-11-28
 - [WAR Explained](https://www.baseball-reference.com/about/war_explained.shtml) — Baseball-Reference.com, 확인일 2026-11-28
-- [What is WAR?](https://library.fangraphs.com/misc/war/) — FanGraphs Sabermetrics Library, 확인일 2026-12-07
-- [Positional Adjustment](https://library.fangraphs.com/misc/war/positional-adjustment/) — FanGraphs Sabermetrics Library, 확인일 2026-12-07
+- [What is WAR?](https://library.fangraphs.com/misc/war/) — FanGraphs Sabermetrics Library, 확인일 2026-12-21
+- [Positional Adjustment](https://library.fangraphs.com/misc/war/positional-adjustment/) — FanGraphs Sabermetrics Library, 확인일 2026-12-21
+- [오스틴, 1루수 골든글러브 3회로 로하스와 외국인 최다 타이…WAR는 10 가까이 뒤져](https://www.wikitree.co.kr/articles/1182353) — 위키트리, 2026-12-11 보도(경향신문·스탯티즈 측정치 인용), 확인일 2026-12-21
 - 사진 일부: Pixabay (무료 이용 허가 이미지)
 
-정보 기준일: 2026-12-07. WAR 계산 방식은 사이트마다 바뀔 수 있으니 각 사이트의 설명 페이지를 함께 확인하세요.
+정보 기준일: 2026-12-21. WAR 계산 방식은 사이트마다 바뀔 수 있으니 각 사이트의 설명 페이지를 함께 확인하세요.
