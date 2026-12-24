@@ -1,13 +1,13 @@
 ---
 title: "이동경 K리그1 MVP 2연패, 투표 점수 57.69점은 어떻게 나왔나"
 date: 2026-12-08T08:44:46
-updated: 2026-12-08T08:44:46
+updated: 2026-12-24T16:55:00
 category: "축구"
 description: "울산 이동경이 비우승팀 선수 최초로 K리그1 MVP를 2년 연속 받았습니다. 감독 30%·주장 30%·미디어 40% 투표가 57.69점이 된 계산, 역대 2회 이상 MVP, 2026 K리그 대상 전체 수상자를 표로 정리했습니다."
 affiliate: false
 image: /images/k-league-2026-mvp-lee-donggyeong-vote-thumb-p.webp
 keyword: "이동경 MVP 2연패"
-related: "K리그 MVP 2026, K리그 대상 시상식 2026, 이동경 MVP, K리그 MVP 투표 방식, 김진수 MVP, 김기동 감독상, 손정범 영플레이어상, 에울레르 K리그2 MVP, K리그1 베스트11, 야고 득점왕"
+related: "K리그 MVP 2026, K리그 MVP 점수 계산, K리그 투표 점수 계산기, K리그 대상 시상식 2026, 이동경 MVP, K리그 MVP 투표 방식, 김진수 MVP, 김기동 감독상, 손정범 영플레이어상, 에울레르 K리그2 MVP, K리그1 베스트11, 야고 득점왕"
 intent: "최신 정보 확인형"
 type: "정리"
 basis: "하나은행 K리그 2026 대상 시상식(2026-12-07) 결과를 보도한 연합뉴스·인터풋볼 기사"
@@ -45,6 +45,44 @@ K리그1은 12개 구단이라 감독 표와 주장 표는 각각 12표입니다
 남은 표로 2·3위 점수도 풀어 보면, 김진수는 감독·주장 표 합계 8표와 미디어 36표, 김대원은 감독·주장 표 합계 3표와 미디어 4표일 때 33.33점과 8.98점이 정확히 나옵니다(직접 계산, 감독표와 주장표의 나뉨은 점수만으로는 알 수 없음). 세 사람 점수를 더하면 100.00점입니다.
 
 ==**이동경은 미디어 표의 약 63%(68/108)를 얻었고, 감독·주장 표 24표 중 13표로 과반을 받았습니다.**== 어느 한 그룹 몰표로 뒤집힌 결과가 아니라 세 그룹 모두에서 앞선 수상이었습니다.
+
+## 세 부문 점수표로 다시 맞춰 보기 (직접 계산)
+
+연합뉴스가 보도한 후보 3명씩의 합산 점수를 더하면 **세 부문 모두 정확히 100점**이 됩니다. 감독·주장·미디어 표가 각각 후보 3명에게 모두 나뉘고, 기권·무효표 없이 30·30·40으로 환산됐다는 뜻으로 읽을 수 있습니다(직접 계산).
+
+| 부문 | 1위 | 2위 | 3위 | 세 명 합계 |
+|---|---|---|---|---|
+| K리그1 MVP | 이동경 57.69 | 김진수 33.33 | 김대원 8.98 | **100.00** |
+| 감독상 | 김기동 84.91 | 윤정환 10.74 | 정경호 4.35 | **100.00** |
+| 영플레이어상 | 손정범 46.39 | 서재민 40.74 | 문민서 12.87 | **100.00** |
+
+영플레이어상은 1·2위 차이가 **5.65점**으로 세 부문 중 가장 좁았습니다. 미디어 표 108표 기준으로 미디어 1표는 약 0.37점(40 ÷ 108), 감독·주장 1표는 2.5점(30 ÷ 12)이라 **감독이나 주장 표 1표가 미디어 표 약 6.75표와 같은 무게**입니다(직접 계산). 감독·주장 표 두세 표만 옮겨 가도 순위가 바뀔 수 있었던 차이입니다.
+
+### K리그 투표 점수 계산기
+
+감독·주장·미디어 표를 넣으면 연맹 방식(30·30·40)으로 합산 점수를 계산합니다. 기본값은 이동경의 득표입니다. 미디어 전체 표 수 108은 위에서 점수를 거꾸로 맞춰 찾은 값이라, 다른 해에는 바뀔 수 있습니다.
+
+<div id="kl-vote" style="border:1px solid #dfe5f3;border-radius:14px;padding:18px;margin:20px 0;background:#f8faff">
+<label style="display:block;margin:6px 0">감독 표: <input type="number" id="kv-c" value="7" min="0" style="width:70px"> / 전체 <input type="number" id="kv-ct" value="12" min="1" style="width:70px"></label>
+<label style="display:block;margin:6px 0">주장 표: <input type="number" id="kv-p" value="6" min="0" style="width:70px"> / 전체 <input type="number" id="kv-pt" value="12" min="1" style="width:70px"></label>
+<label style="display:block;margin:6px 0">미디어 표: <input type="number" id="kv-m" value="68" min="0" style="width:70px"> / 전체 <input type="number" id="kv-mt" value="108" min="1" style="width:70px"></label>
+<button type="button" id="kv-btn" style="margin-top:10px;padding:8px 18px;border:0;border-radius:10px;background:#1f3b63;color:#fff;font-weight:700">계산하기</button>
+<p id="kv-out" style="margin-top:12px;line-height:1.6"></p>
+</div>
+<script>
+(function(){
+function g(id){return Number(document.getElementById(id).value);}
+document.getElementById('kv-btn').addEventListener('click',function(){
+var c=g('kv-c'),ct=g('kv-ct'),p=g('kv-p'),pt=g('kv-pt'),m=g('kv-m'),mt=g('kv-mt');
+var out=document.getElementById('kv-out');
+if(!(ct>0)||!(pt>0)||!(mt>0)||c<0||p<0||m<0||c>ct||p>pt||m>mt){out.textContent='표 수는 0 이상, 전체 표 수 이하로 넣어 주세요.';return;}
+var a=c/ct*30,b=p/pt*30,d=m/mt*40;
+out.innerHTML='감독 '+a.toFixed(2)+'점 + 주장 '+b.toFixed(2)+'점 + 미디어 '+d.toFixed(2)+'점 = <strong>'+(a+b+d).toFixed(2)+'점</strong>';
+});
+})();
+</script>
+
+김기동 감독(감독 9·주장 10·미디어 101표)을 넣으면 84.91점, 이동경 기본값은 57.69점으로 보도된 점수와 같게 나옵니다.
 
 ## 왜 '비우승팀 최초'가 화제인가
 
@@ -123,6 +161,10 @@ K리그1 베스트11은 골키퍼 구성윤, 수비수 김진수·로스·야잔
 
 1부 리그 기준으로 전북 이동국(2014·2015년)과 울산 이동경(2025·2026년) 두 명입니다. 우승하지 못한 팀에서 2년 연속 받은 선수는 이동경이 처음입니다.
 
+**세 후보 점수를 더하면 왜 100점인가요?**
+
+감독(30)·주장(30)·미디어(40) 표가 후보 3명에게 모두 나뉘면 세 명의 점수 합은 100점이 됩니다. 2026년 MVP·감독상·영플레이어상 세 부문 모두 보도된 점수 합이 100.00점이었습니다(직접 계산).
+
 **올해 K리그2 MVP는 누구인가요?**
 
 서울 이랜드의 에울레르입니다. K리그2 감독상은 수원 삼성 이정효 감독, 영플레이어상은 수원 삼성 고종현이 받았습니다.
@@ -135,7 +177,7 @@ K리그1 베스트11은 골키퍼 구성윤, 수비수 김진수·로스·야잔
 
 ## 참고한 자료
 
-- [연합뉴스 — 이동경, 비우승팀선수 최초 2년 연속 K리그1 MVP…감독상 김기동(종합) (2026-12-07)](https://www.yna.co.kr/view/AKR20261207109551007) — 투표 방식·득표·역대 기록, 확인일 2026-12-08
+- [연합뉴스 — 이동경, 비우승팀선수 최초 2년 연속 K리그1 MVP…감독상 김기동(종합) (2026-12-07)](https://www.yna.co.kr/view/AKR20261207109551007) — 투표 방식·득표·역대 기록, 확인일 2026-12-24(점수 재확인)
 - [인터풋볼 — 울산 이동경, 서울 잔치 속 2년 연속 최고의 별…2부는 이정효 감독 비롯 수원이 웃어(종합) (2026-12-07)](https://www.interfootball.co.kr/news/articleView.html?idxno=700141) — 전 부문 수상 내역, 확인일 2026-12-08
 - 사진: Pixabay (경기장·트로피 일반 사진, 시상식·선수 사진 아님)
 
