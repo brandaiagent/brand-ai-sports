@@ -37,7 +37,7 @@
     "https://blog.naver.com/cooking_77"
   ],
   "operatorParagraphs": [
-    "Brand Ai Sports 운영자는 권지훈 대표입니다. 생활·가전 정보 블로그 Brand Ai Hub(brandaihub.com)도 함께 운영합니다.",
+    "Brand Ai Sports 운영자는 권지훈 대표입니다.",
     "글의 주제 선정, 출처 확인, 발행 여부는 운영자가 직접 결정하고 책임집니다."
   ],
   "homeFaq": [
@@ -107,29 +107,6 @@
       "h": "광고와 제휴",
       "p": [
         "이 사이트에는 제휴 링크를 넣지 않습니다. 운영비는 Google AdSense 광고로 충당합니다."
-      ]
-    },
-    {
-      "h": "함께 운영하는 사이트",
-      "p": [
-        "분야별로 사이트를 나눠 운영합니다."
-      ],
-      "links": [
-        [
-          "https://brandaihub.com/",
-          "Brand Ai Hub",
-          "생활가전 고르는 기준·생활 안전 (일부 글에 제휴 링크가 있으며, 글 맨 위에 표시)"
-        ],
-        [
-          "https://edu.brandaihub.com/",
-          "Brand Ai Edu",
-          "시험 일정·입시·교육 제도"
-        ],
-        [
-          "https://digital.brandaihub.com/",
-          "Brand Ai Digital",
-          "AI 서비스 요금제·개인정보 유출 대응"
-        ]
       ]
     }
   ]

@@ -215,7 +215,7 @@ const catCount = new Map();
 posts.forEach(p => catCount.set(p.category, (catCount.get(p.category) || 0) + 1));
 const hasCatPage = c => (catCount.get(c) || 0) >= 2;
 // 다른 사이트 연결 글(2026-12-10): .tools/crosslinks.py 가 만든 crosslinks.json (주제어 2개 이상 겹치는 글만, 최대 2개)
-const CROSS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'crosslinks.json'), 'utf8')); } catch (e) { return {}; } })();
+const CROSS = {}; // 2026-12-25 사이트 분리: 다른 사이트 연결 글 끔
 const crossHtml = p => {
   const c = CROSS[p.slug] || [];
   if (!c.length) return '';
@@ -326,7 +326,6 @@ function trustPage(t) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   ${REDIRECT_JS}
   ${ADSENSE_HEAD}
-  <script src="/sites-menu.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(t.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(t.desc)}" />
@@ -454,7 +453,6 @@ function postPage(p) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   ${REDIRECT_JS}
   ${ADSENSE_HEAD}
-  <script src="/sites-menu.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(p.title)} | ${SITE_NAME}</title>
   <meta name="description" content="${esc(p.desc)}" />
